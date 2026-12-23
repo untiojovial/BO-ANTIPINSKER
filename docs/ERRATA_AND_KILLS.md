@@ -16,6 +16,8 @@ Registro de lo que la especificación proponía y no resistió. Cada entrada dic
 | K10 | $c^*(2m,\delta)$ es el supremo de la probabilidad *a posteriori* sobre toda la clase | **Falsa** | Vale a priori y para leyes por fibras |
 | K11 | *SafeOpt* y *Unscented BO* emiten certificados que aquí fallan | **Mal planteada** | Falla la lectura gaussiana de los mismos momentos |
 | K12 | Siempre hay una ley con masa $\lambda_m(z)$ en $z$ | **Falsa si $h_m(z)=0$** | El supremo se aproxima, no se alcanza |
+| K13 | Basta una lectura de validación por tarea pasada para aprender el umbral | **Cierta en teoría, inútil en la práctica** | $n$ lecturas de validación por tarea y cota localizada |
+| K14 | En ajuste de hiperparámetros real aparece la asimetría y `SING-EB-BO` gana | **No confirmada** | Efecto nulo dentro de $\pm0{,}5\cdot10^{-3}$; asimetría no concluyente |
 
 ## Detalle
 
@@ -42,6 +44,10 @@ Registro de lo que la especificación proponía y no resistió. Cada entrada dic
 **K11.** El Teorema 1 de *SafeOpt* supone norma RKHS acotada, hipótesis que las leyes de aquí no cumplen. *Unscented BO* promedia sobre puntos sigma y no devuelve probabilidades. Lo refutable es construir una cola gaussiana con esos mismos momentos.
 
 **K12.** En $z=0$ con $m$ impar, o en $z=1$ con $m=2$, un nodo de la representación canónica se va a infinito. Está recogido en `tests/test_phase1.py`.
+
+**K13.** Con una lectura de validación $v_L$ es de orden 1 y la garantía exige $T\gg n^{1+\bar\alpha}$. En los pilotos no había mejora ni con $T=10^5$. Con $n$ lecturas basta $T\gg n^{\bar\alpha-\alpha_{\min}/2}$ (Teorema 5.1(c)).
+
+**K14.** Son las hipótesis H6 y H7 del protocolo sellado. El detalle está en [PHASE4_RESULTS.md](PHASE4_RESULTS.md).
 
 ## Acotaciones menores
 

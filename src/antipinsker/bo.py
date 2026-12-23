@@ -101,11 +101,13 @@ def _nbr(d):
 
 
 def ubo_ei(M, C):
-    """Unscented EI (Nogueira et al., 2016): media de EI en los puntos sigma x, x-1, x+1 (pesos 2/3, 1/6, 1/6)."""
+    """Unscented EI (Nogueira et al., 2016, ec. 6): media de EI en los puntos sigma x, x-1, x+1 (pesos 2/3, 1/6, 1/6).
+
+    El EI de cada punto usa el incumbente ordinario; el criterio unscented (ec. 7-8) solo decide la recomendacion final."""
     lo, hi = _nbr(M.shape[1])
     ut = lambda A: 2 / 3 * A + (A[:, lo] + A[:, hi]) / 6
     sd = np.sqrt(np.maximum(np.einsum("nii->ni", C), 1e-300))
-    u = (M - ut(M).max(1)[:, None]) / sd
+    u = (M - M.max(1)[:, None]) / sd
     return ut(sd * (u * ndtr(u) + phi(u))).argmax(1)
 
 

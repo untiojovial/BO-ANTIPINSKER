@@ -19,6 +19,8 @@ if pilot:
     E = 0.2 * np.exp(0.3 * base[:, :, None] + 0.02 * g.normal(size=(D0, C0, 3)))
 else:
     E = np.load(os.path.join(os.environ["TABREPO"], fam, "objectives_evaluations.npy"))[:, :, :, 0, 0].astype(float)
+bad = ~np.isfinite(E)                                   # configuración que falló: el peor error de su tarea y pliegue
+E = np.where(bad, np.max(np.where(bad, -np.inf, E), 1, keepdims=True), E); assert np.isfinite(E).all()
 nD, nC, _ = E.shape
 imp = lambda e0, e1: (e0 - e1) / np.maximum(np.maximum(e0, e1), 1e-12)
 

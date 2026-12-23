@@ -6,6 +6,7 @@ from scipy.optimize import minimize_scalar
 from scipy.special import gamma
 from scipy.stats import norm
 from antipinsker.hermite import canonical, cms, lam
+from antipinsker.eb import fit_threshold
 from antipinsker.pairs import pair_P, pair_S
 
 CS, TS = 0.16997120747, 0.7517915247
@@ -156,18 +157,28 @@ def sample(L, N):
 
 @pytest.mark.parametrize("pair", [pair_P, pair_S])
 def test_teorema_5_1_b(pair):
-    """Exceso medio de la regla con historial: por debajo de 8 sqrt(v/T), y decreciente con T."""
+    """Exceso medio de la regla con historial: por debajo de (8+g) sqrt(v_L/T), y decreciente con T."""
     n = 30
     for L in pair(4):
         big = sample(L, 400000); g = np.linspace(-6, 6, 241)
         R = np.array([(np.abs(big) * norm.cdf(np.sign(big) * t - np.sqrt(n) * np.abs(big))).mean() for t in g])
-        ex = []
-        for T in (100, 3000):
-            e = []
-            for _ in range(60):
-                D = sample(L, T); yb = D + rng.standard_normal(T) / np.sqrt(n); y2 = D + rng.standard_normal(T)
-                o = np.argsort(-yb); S = np.r_[0, np.cumsum(y2[o])]; k = int(np.argmax(S))
-                tau = np.sqrt(n) * (yb[o[0]] + 1 if k == 0 else (yb[o[k - 1]] + yb[o[k]]) / 2 if k < T else yb[o[-1]] - 1)
-                e.append(np.interp(tau, g, R) - R.min())
-            ex.append(np.mean(e)); assert ex[-1] <= 8 * np.sqrt(2 / T)      # v = E Delta^2 + 1 = 2
-        assert ex[1] < ex[0]
+        U = np.sqrt(n) * big + rng.standard_normal(len(big))
+        for lim, gate in ((np.inf, 0.0), (3.0, 0.0), (3.0, 1.5)):
+            vL = ((big**2 + 1 / n) * (np.abs(U) <= lim)).mean(); best = R[np.abs(g) <= lim].min(); ex = []
+            for T in (100, 3000):
+                e = []
+                for _ in range(60):
+                    D = sample(L, T)
+                    t = fit_threshold(np.sqrt(n) * D + rng.standard_normal(T), D + rng.standard_normal(T) / np.sqrt(n), lim, gate)
+                    assert abs(t) <= lim
+                    e.append(np.interp(t, g, R) - best)
+                ex.append(np.mean(e)); assert ex[-1] <= (8 + gate) * np.sqrt(vL / T)
+            assert ex[1] < ex[0] + 1e-4
+
+
+def test_umbral_optimo_por_fuerza_bruta():
+    for _ in range(200):
+        T = rng.integers(1, 12); U, y = rng.normal(size=T) * 2, rng.normal(size=T)
+        t = fit_threshold(U, y); val = lambda s: y[U > s].sum()
+        cand = np.r_[U, U - 1e-9, -1e9, 1e9]
+        assert val(t) >= max(val(s) for s in cand) - 1e-9

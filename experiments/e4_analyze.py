@@ -45,7 +45,7 @@ S["H3"]["ranking"] = {l: {a: float(np.mean([p["politicas"][a]["GP"][0] for p in 
 # H4, H5: agarre
 G = J("e4c_grasp")["filas"]; tol = 5e-4
 cert = [(g["delta"], g["ley"], m, g["politicas"][f"certificada 2m={m}"]["fallo"]) for g in G for m in (2, 4, 6)
-        if m <= dict([("gaussiana", 6), ("adherencia (2 momentos)", 2)]).get(g["ley"], int(g["ley"][-1]))]
+        if m <= (6 if g["ley"] == "gaussiana" else 2 if g["ley"].startswith("adherencia") else int(g["ley"][-1]))]
 S["H4"] = dict(casos=len(cert), peor_exceso=max(c[3] - c[0] for c in cert), ok_certificado=all(c[3] <= c[0] + tol for c in cert),
                gp=[dict(delta=g["delta"], momentos=int(g["ley"][-1]), fallo=g["politicas"]["SafeOpt-GP"]["fallo"], teoria=hidden_failure(int(g["ley"][-1]) // 2, g["delta"]))
                    for g in G if g["ley"].startswith("peor para SafeOpt")])

@@ -7,7 +7,7 @@ Todas las tablas se generan con `experiments/render_docs.py` a partir de `result
 1. **El fenómeno existe y es más limpio de lo previsto.** Fijar todos los momentos conjuntos hasta orden $2m$ deja el peor riesgo de Bayes en $n^{-1/2}$. El prior gaussiano da $n^{-1}$. En esta pérdida el gaussiano no es el menos favorable: se aleja de serlo por un factor $\asymp\sqrt{n/m}$.
 2. **Vale para el arrepentimiento simple estándar**, para toda política adaptativa y con el kernel exacto, siempre que el argmax pueda saltar.
 3. **La frontera con Kato no es «acotada frente a singular».** Lo que decide es la simetría de signo junto al empate.
-4. **Doce afirmaciones de la especificación han caído o se han acotado.** Están en [ERRATA_AND_KILLS.md](ERRATA_AND_KILLS.md).
+4. **Doce afirmaciones de la especificación cayeron o se acotaron en esta fase.** Están en [ERRATA_AND_KILLS.md](ERRATA_AND_KILLS.md).
 5. **Límite principal.** El adversario elige el prior en cada $n$. Para un prior fijo la tasa es algo mejor que $n^{-1/2}$.
 
 ## 1. El resultado central

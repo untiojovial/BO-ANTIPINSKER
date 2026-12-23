@@ -1,6 +1,6 @@
 # Auditoría matemática adversarial
 
-Se revisó `THEORY.md` línea a línea buscando el paso que falla. Resultado: **ningún teorema cae, y nueve pasos necesitaron corrección o una hipótesis explícita**. Todas las correcciones ya están en el texto.
+Se revisó `THEORY.md` línea a línea buscando el paso que falla. Resultado: **ningún teorema cae, y once pasos necesitaron corrección o una hipótesis explícita**. Todas las correcciones ya están en el texto.
 
 La auditoría la hizo el mismo sistema que escribió las pruebas. No sustituye la lectura de un especialista externo.
 
@@ -17,6 +17,8 @@ La auditoría la hizo el mismo sistema que escribió las pruebas. No sustituye l
 | A7 | Proposición 2.5 | «Para todo $x_0$». Si $x_0$ no tiene varianza máxima, leer en otro punto puede informar más, y el juego del margen no es equivalente | Se restringe a $x_0$ de varianza máxima. La 2.6 sí vale para todo $x_0$ |
 | A8 | Teorema 3.1(b) | Con leyes mutuamente singulares, $C(s)/s$ puede no tener máximo | Hipótesis: soportes a distancia cero. Se prueba $C(s)=o(s)$ |
 | A9 | Teorema 4.1(b) | El enunciado estaba mal cuantificado («para casi toda $w$ existe una ley») y fallaba si $\zeta$ es constante | Una sola ley; se excluye el caso $f(x^*)\perp f|_S$, cubierto por (a) |
+| A10 | Teorema 5.1(b) | La primera versión daba $8\sqrt{v/T}$ con $v=\mathbb E y'^2$, dominado por tareas fáciles: garantía cierta e inútil ($T\gg n^{1+\bar\alpha}$). Los pilotos de la Fase 4 lo confirmaron | Cota localizada con $v_L$, y consistencia frente al oráculo en (c) |
+| A11 | Teorema 2.3, umbrales lejanos | Se decía que el factor «diverge» para $\lvert\tau\rvert>C\sqrt{\log n}$. Si $d(P)\ne0$ solo es tan grande como se quiera al crecer $C$ | Enunciado corregido; el argumento no cambia |
 
 ## 2. Puntos que pedía la especificación
 
@@ -55,7 +57,7 @@ Los 60 suelos del precio son válidos. El suelo divide por un **techo** de $R_n^
 | $P_{\rm fail}$ no conserva momentos conjuntos, solo marginales | Todos los momentos conjuntos de $(f_1,f_2,f^*)$ hasta orden 2, 4 y 6 | Error menor que $2\cdot10^{-6}$ |
 | El fallo dado $D_n$ no es $\mathbb E[\Lambda_m(\zeta)\mid D_n]$ con ruido | Posterior directa frente a la fórmula | Coinciden a $10^{-6}$ |
 | La barrera $(1-\mathrm{TV})$ falla con reglas que dependen del historial | Óptimo exacto por programación lineal con historial binario | Se cumple en los cuatro casos |
-| La cota $8\sqrt{v/T}$ es falsa para leyes singulares | Cuatro leyes, $T=100$ y $3000$ | Se cumple con mucha holgura |
+| La cota $8\sqrt{v_L/T}$ es falsa para leyes singulares | Cuatro leyes, $T=100$ y $3000$, con $L$ finito e infinito | Se cumple con holgura |
 
 Estas pruebas están en `tests/test_theory.py`.
 
@@ -64,7 +66,7 @@ Estas pruebas están en `tests/test_theory.py`.
 1. **La información del oráculo.** En 1.4 se revela $w$. Eso hace válida la cota, pero para el arrepentimiento simple con dominios grandes la vuelve holgada: la política real no conoce $w$. En los experimentos, la mejor política queda entre 1,4 y 2,2 veces por encima del suelo.
 2. **Supremo para cada $n$.** La ley más desfavorable depende de $n$. Para una ley fija el riesgo es $o(n^{-1/2})$.
 3. **$\lambda_m$ decrece.** La cota absoluta pierde un factor $m^{-1/2}$. No es «inmune» al número de momentos; lo es el **exponente** de $n$ mientras $m\lesssim ns^2/\sigma^2$.
-4. **El Teorema 5.1(b) no es fino.** Garantiza convergencia, no rapidez.
+4. **El Teorema 5.1 no es fino.** Da consistencia frente al oráculo con $T\gg n^{\bar\alpha-\alpha_{\min}/2}$, pero no se demuestra que ese exponente sea óptimo.
 5. **Resultados externos usados sin reprobar:** existencia y extremalidad de las representaciones canónicas (Chebyshev, Markov, Stieltjes), $\lambda_m\asymp m^{-1/2}$ (Szegő), exponente de Chernoff, Lema 9 de Wu y Yang, y universalidad de Matérn y RBF.
 
 ## Dictamen

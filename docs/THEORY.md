@@ -151,7 +151,7 @@ $R_P(\tau)=\int_{\Delta>0}\Delta\,\Phi(\tau-\sqrt n\Delta)\,dP+\int_{\Delta<0}|\
 >
 > En particular $\mathcal P_n\to1$ si y solo si $d(A)=d(B)\ne0$, o $d(A)=d(B)=0$ y ambos problemas límite tienen el mismo umbral óptimo. Lo segundo ocurre siempre que las dos leyes sean **localmente simétricas** ($\alpha_+=\alpha_-$, $c_+=c_-$), sean o no singulares y aunque sus exponentes difieran.
 
-*Prueba.* Escribir $R_P(\tau)=(1+o(1))[c_+n^{-(1+\alpha_+)/2}J_{\alpha_+}(\tau)+c_-n^{-(1+\alpha_-)/2}J_{\alpha_-}(-\tau)]$ para $|\tau|\le C\sqrt{\log n}$; fuera de ese rango, con $C$ grande, un sumando supera a $R_n^*(P)$ por un factor que diverge, por monotonía.
+*Prueba.* Escribir $R_P(\tau)=(1+o(1))[c_+n^{-(1+\alpha_+)/2}J_{\alpha_+}(\tau)+c_-n^{-(1+\alpha_-)/2}J_{\alpha_-}(-\tau)]$ para $|\tau|\le C\sqrt{\log n}$; fuera de ese rango, por monotonía, un sumando supera a $R_n^*(P)$ por un factor que diverge si $d(P)=0$ y que es al menos $(C^2/(2|d|))^{(1+\bar\alpha)/2}(1-o(1))$ si $d(P)\ne0$. Como $C$ es arbitrario, esos umbrales se pueden descartar.
 
 *Riesgo de Bayes, $d>0$.* Con $\tau=-\sqrt{2\theta\log n}$ el primer sumando es $n^{-(1+\alpha_+)/2-\theta+o(1)}$ y el segundo $\sim c_-\frac{\alpha_-}{1+\alpha_-}(2\theta\log n/n)^{(1+\alpha_-)/2}$. Si $\theta<d$ el primero domina por una potencia de $n$ al valor anunciado. Si $\theta=d(1+\eta)$ es despreciable y el segundo da el valor con $d(1+\eta)$. Hacer $\eta\downarrow0$. Si $d=0$, los dos sumandos tienen el mismo orden y se minimiza en $\tau$ acotado.
 
@@ -246,22 +246,25 @@ Tomar el máximo en $w$ y usar el teorema minimax (convexidad del conjunto de ri
 
 > **(a) Sin historial.** En riesgo absoluto, la regla del signo es asintóticamente minimax sobre $\mathcal M_{2m}(\mu,K)$ para todo $m$ a la vez (Corolario 1.5).
 >
-> **(b) Con historial.** Supóngase que cada tarea pasada $i\le T$ aporta una media $\bar y_i$ de $n$ lecturas y una lectura independiente $y'_i$ con $\mathbb E[y'_i\mid\Delta_i]=\Delta_i$. Sea
-> $$\hat\tau\in\arg\max_\tau\ \hat U(\tau),\qquad\hat U(\tau)=\frac1T\sum_{i\le T}y_i'\,\mathbf 1\{\sqrt n\,\bar y_i>\tau\}.$$
-> Para **toda** ley $P$ del margen con $v=\mathbb E\,y'^2<\infty$,
-> $$\mathbb E\,R_P(\hat\tau)-R_n^*(P)\ \le\ 8\sqrt{v/T}.$$
+> **(b) Con historial, para cualquier política.** Una política base produce en cada tarea dos candidatos y un estadístico $U$; se elige «+» si $U>\tau$. $R(\tau)$ es su arrepentimiento esperado. Cada tarea pasada $i\le T$ aporta $U_i$ y una medida $y'_i$ con $\mathbb E[y'_i\mid U_i,f_i]=f_i(\hat x_+)-f_i(\hat x_-)$. Para $L\in(0,\infty]$ y $g\ge0$ sea $\hat\tau$ un máximo en $[-L,L]$ de $\hat U(\tau)=\frac1T\sum_iy'_i\mathbf 1\{U_i>\tau\}$, sustituido por $0$ si la ganancia sobre $\tau=0$ no llega a $g$ errores típicos, es decir, a $\frac gT(\sum_iy_i'^2\mathbf 1\{U_i\in I\})^{1/2}$ con $I$ el intervalo entre $0$ y $\hat\tau$. Entonces
+> $$\mathbb E\,R(\hat\tau)\ \le\ \min_{|\tau|\le L}R(\tau)+(8+g)\sqrt{v_L/T},\qquad v_L=\mathbb E\big[y'^2\,\mathbf 1\{|U|\le L\}\big].$$
+> No se supone nada del prior, del kernel ni de la política. En particular, $\mathbb E R(\hat\tau)\le R(0)+(8+g)\sqrt{v_L/T}$: calibrar no empeora asintóticamente la política base.
+>
+> **(c) Óptimo asintótico en el juego del margen.** Sea $P$ como en el Teorema 2.3, con $\alpha_{\min}\le\bar\alpha$ sus exponentes. Cada tarea pasada tiene $2n$ lecturas: $n$ para $\bar y_i$ y otras $n$ para $y'_i$. Con $L=\sqrt{2\kappa\log n}$ y $\kappa>|d(P)|$, existe $c$ tal que si $T\ge n^{\bar\alpha-\alpha_{\min}/2}(\log n)^{c}$, entonces $\mathbb E R_P(\hat\tau)/R_n^*(P)\to1$.
 
-*Prueba de (b).* $R_P(\tau)=\mathbb E\Delta_+-U(\tau)$ con $U(\tau)=\mathbb E[\Delta\mathbf 1\{\sqrt n\bar y>\tau\}]=\mathbb E\hat U(\tau)$, porque $y'$ y $\bar y$ son independientes dado $\Delta$. Por el Lema 2.1, $R_n^*(P)=\min_\tau R_P(\tau)$. Luego el exceso es $\le2\,\mathbb E\sup_\tau|\hat U-U|$. Por simetrización, $\mathbb E\sup_\tau|\hat U-U|\le\frac2T\mathbb E\sup_\tau\big|\sum_i\epsilon_iy'_i\mathbf 1\{\sqrt n\bar y_i>\tau\}\big|$. Al ordenar por $\bar y_i$ y condicionar en los datos, lo de dentro es el máximo de las sumas parciales de una martingala, y la desigualdad maximal de Doob en $L^2$ lo acota por $2(\sum_iy_i'^2)^{1/2}$. Por Jensen, $\mathbb E\sup|\hat U-U|\le4\sqrt{v/T}$. $\square$
+*Prueba de (b).* $R(\tau)=\mathbb E[\max_{x}f-f(\hat x_-)]-U(\tau)$ con $U(\tau)=\mathbb E[(f(\hat x_+)-f(\hat x_-))\mathbf 1\{U>\tau\}]=\mathbb E\,\hat U(\tau)$. Para $|\tau|\le L$, los sumandos con $U_i>L$ cuentan siempre y los que tienen $U_i\le-L$ nunca, así que las diferencias de $\hat U$ en $[-L,L]$ solo dependen de $y'_i\mathbf 1\{|U_i|\le L\}$. Sin filtro, el exceso sobre el mejor umbral de $[-L,L]$ es a lo sumo $2\sup_{|\tau|\le L}|\hat U_L-U_L|$, con $\hat U_L(\tau)=\frac1T\sum y'_i\mathbf 1\{\tau<U_i\le L\}$. Por simetrización, su esperanza es $\le\frac4T\,\mathbb E\sup_\tau|\sum_i\epsilon_iy'_i\mathbf 1\{\tau<U_i\le L\}|$. Al ordenar por $U_i$ y condicionar en los datos, lo de dentro es el máximo de las sumas parciales de una martingala (los grupos empatados se recorren enteros, lo que solo reduce el supremo), y la desigualdad maximal de Doob en $L^2$ lo acota por $2(\sum_iy_i'^2\mathbf 1\{|U_i|\le L\})^{1/2}$. Por Jensen queda $8\sqrt{v_L/T}$. Si el filtro actúa, se renuncia a una ganancia empírica menor que $\frac gT(\sum_iy_i'^2\mathbf 1\{|U_i|\le L\})^{1/2}$, de esperanza $\le g\sqrt{v_L/T}$. $\square$
 
-La regla (b), llamada `SING-EB-BO`, no usa momentos, ni kernel, ni forma del prior. Es de la familia de Bayes empírico de Johns y Van Ryzin. **Su garantía es pesimista:** exige $T\gtrsim v/R_n^{*2}$, mientras que para distinguir dos poblaciones conocidas basta $T\asymp\log n/C(s)$. Cerrar esa distancia queda abierto.
+*Prueba de (c).* Por el Teorema 2.3 el umbral óptimo es $|\tau^*|\le(1+o(1))\sqrt{2|d|\log n}<L$. Si $|U|=\sqrt n|\bar y|\le L$, entonces $|\Delta|\le C\sqrt{\log n/n}$ salvo con probabilidad menor que cualquier potencia fijada de $n$ al agrandar $C$. Luego $v_L\le C'\frac{\log n}n\,P(|\Delta|\le C\sqrt{\log n/n})+o(n^{-A})\le n^{-1-\alpha_{\min}/2}(\log n)^{c'}$. Como $R_n^*(P)\ge c\,n^{-(1+\bar\alpha)/2}$, el exceso relativo es $\le(\log n)^{c''}\big(n^{\bar\alpha-\alpha_{\min}/2}/T\big)^{1/2}$. $\square$
 
-**Si hay menos de $n+1$ lecturas por tarea** no existe un estimador insesgado de $U$ tan directo. En los experimentos se usa máxima verosimilitud no paramétrica del prior y su regla de Bayes, sin garantía de tasa. `[NUM]`
+Esta regla se llama `SING-EB-BO`. Es de la familia de Bayes empírico de Johns y Van Ryzin; la minimización empírica de un umbral también es estándar. Lo propio es la cota localizada $v_L$, sin la cual la garantía exigiría $T\gg n^{1+\bar\alpha}$, y su uso como capa sobre una política de BO cualquiera.
+
+**Qué no da.** Para distinguir dos poblaciones **conocidas** basta $T\asymp\log n/C(s)$ (Teorema 3.1), mucho menos que en (c). El coste de no conocerlas es real, pero no se demuestra que el exponente $\bar\alpha-\alpha_{\min}/2$ sea óptimo. Con menos de $n+1$ lecturas por tarea la regla no se puede aplicar tal cual.
 
 ---
 
 ## 6. Qué queda abierto
 
-1. Tasa exacta del exceso con historial para clases no paramétricas de leyes locales.
+1. Tasa óptima del exceso con historial para clases no paramétricas de leyes locales, y si el exponente del Teorema 5.1(c) se puede mejorar.
 2. Constante exacta del Teorema 1.4 en arrepentimiento simple con $\mathcal X$ general.
 3. Comportamiento de $R_n^*(G)$ para el arrepentimiento simple en $\mathcal X$ infinito, necesario para un cociente exacto fuera de los conjuntos finitos.
 4. Necesidad del quiebro más allá de familias de un parámetro.

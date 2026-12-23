@@ -95,18 +95,63 @@ def acquire(name, M, C, sigma2, t, rng, best):
     raise ValueError(name)
 
 
-def run(f, K, sigma, n, name, rng, marks):
-    """Arrepentimiento simple medio y error típico en los presupuestos `marks`; recomienda argmax de la media."""
+def _nbr(d):
+    i = np.arange(d)
+    return np.maximum(i - 1, 0), np.minimum(i + 1, d - 1)
+
+
+def ubo_ei(M, C):
+    """Unscented EI (Nogueira et al., 2016): media de EI en los puntos sigma x, x-1, x+1 (pesos 2/3, 1/6, 1/6)."""
+    lo, hi = _nbr(M.shape[1])
+    ut = lambda A: 2 / 3 * A + (A[:, lo] + A[:, hi]) / 6
+    sd = np.sqrt(np.maximum(np.einsum("nii->ni", C), 1e-300))
+    u = (M - ut(M).max(1)[:, None]) / sd
+    return ut(sd * (u * ndtr(u) + phi(u))).argmax(1)
+
+
+def tp_ei(M, C, best, nu, t, beta):
+    """EI del proceso Student-t (Shah et al., 2014): misma media, varianza reescalada y colas t con nu+t grados."""
+    from scipy.stats import t as tdist
+    df = nu + t
+    sd = np.sqrt(np.maximum(np.einsum("nii->ni", C), 1e-300)) * np.sqrt((nu + beta - 2) / df)[:, None]
+    u = (M - best[:, None]) / sd
+    return (sd * (u * tdist.cdf(u, df) + (df + u * u) / (df - 1) * tdist.pdf(u, df))).argmax(1)
+
+
+def ut_matrix(d):
+    """Media sobre puntos sigma en la malla: (Af)(x) = 2/3 f(x) + 1/6 f(x-1) + 1/6 f(x+1)."""
+    lo, hi = _nbr(d); A = 2 / 3 * np.eye(d)
+    for i in range(d):
+        A[i, lo[i]] += 1 / 6; A[i, hi[i]] += 1 / 6
+    return A
+
+
+def run_post(f, K, sigma, n, name, rng, nu=5.0):
+    """Ejecuta la política y devuelve la media y la covarianza a posteriori de cada tarea.
+
+    UBO ejecuta con ruido de entrada: elige x y lee en x, x-1 o x+1 (2/3, 1/6, 1/6), posición conocida.
+    """
     N, d = f.shape; s2 = sigma**2
-    M, C = np.zeros((N, d)), np.repeat(K[None], N, 0)
-    ix, out = np.arange(N), {}
+    M, C, beta = np.zeros((N, d)), np.repeat(K[None], N, 0), np.zeros(N)
+    ix, nb = np.arange(N), np.array([np.arange(d), *_nbr(d)])
     for t in range(n):
-        a = acquire(name, M, C, s2, t, rng, M.max(1))
+        if name == "UBO":
+            a = nb[rng.choice(3, N, p=[2 / 3, 1 / 6, 1 / 6]), ubo_ei(M, C)]
+        elif name == "TP-EI":
+            a = tp_ei(M, C, M.max(1), nu, t, beta)
+        else:
+            a = acquire(name, M, C, s2, t, rng, M.max(1))
         y = f[ix, a] + sigma * rng.standard_normal(N)
-        c = C[ix, a]; v = c[ix, a] + s2
-        M = M + c * ((y - M[ix, a]) / v)[:, None]
+        c = C[ix, a]; v = c[ix, a] + s2; r = y - M[ix, a]
+        beta += r * r / v
+        M = M + c * (r / v)[:, None]
         C = C - c[:, :, None] * (c / v[:, None])[:, None, :]
-        if t + 1 in marks:
-            r = f.max(1) - f[ix, M.argmax(1)]
-            out[t + 1] = (r.mean(), r.std() / np.sqrt(N))
-    return out
+    return M, C
+
+
+def two_groups(M, C, up, dn):
+    """(U, i+, i-): estadístico tipificado de la diferencia entre los mejores candidatos de cada grupo."""
+    ix, U, D = np.arange(len(M)), np.flatnonzero(up), np.flatnonzero(dn)
+    p, q = U[M[:, U].argmax(1)], D[M[:, D].argmax(1)]
+    var = C[ix, p, p] + C[ix, q, q] - 2 * C[ix, p, q]
+    return (M[ix, p] - M[ix, q]) / np.sqrt(np.maximum(var, 1e-300)), p, q

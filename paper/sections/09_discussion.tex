@@ -4,7 +4,7 @@
 \begin{itemize}
 \item exploration matters first: the acquisition function changed regret far more than calibration;
 \item a declared failure rate obtained from a Gaussian tail should be read as conditional on the shape of the law. If only two moments are trusted, the valid margin is the much larger one of Theorem~\ref{thm:safety}(c); in our grasping model a record of a thousand past errors was a cheaper remedy;
-\item when an archive is collected in order to learn a prior, each task should be read about $\sigma^2s^*$ times, not once;
+\item when an archive is collected in order to tell candidate priors with equal low-order moments apart, each task should be read about $\sigma^2s^*$ times, not once;
 \item calibrating the decision threshold on an archive is safe for large $T$, but worthwhile only if the population is locally biased and $T$ is in the thousands.
 \end{itemize}
 
@@ -12,7 +12,7 @@
 \begin{enumerate}
 \item The least favourable law depends on $n$ (Remark~\ref{rem:fixed}).
 \item Exact constants for simple regret are available for two designs of equal variance. For finite $\X$ we have orders (Corollary~\ref{cor:finite}). For infinite $\X$ we have only the lower bound, and no proof that the Gaussian prior does better.
-\item Smooth one-parameter families are exempt (Proposition~\ref{prop:kink}). A characterisation beyond them is missing.
+\item Smooth one-parameter families are exempt (Proposition~\ref{prop:kink}). A characterization beyond them is missing.
 \item Theorem~\ref{thm:phase} assumes regularly varying mass at the tie without slowly varying factors.
 \item The synthetic populations were built to exhibit the effect. The grasping model is analytic and planar, not a robot.
 \item One repository of hyperparameter tables was examined. Other populations may differ in either direction.

@@ -14,16 +14,17 @@
 - [ ] **Búsqueda sistemática de precedentes** sobre Γ-minimax con momentos y funciones de Christoffel.
 - [ ] **Licencia** del repositorio (`LICENSE`) y del manuscrito.
 - [ ] **Condiciones de uso** de TabRepo y Syne Tune, si se redistribuye algo derivado.
-- [ ] **Revista:** el artículo encaja mejor en una de teoría que en una aplicada (véase `REVIEWER_2_AUDIT.md`, §6). Adaptar la plantilla.
+- [ ] **Revista:** el artículo encaja mejor en una de teoría que en una aplicada (véase `REVIEWER_2_AUDIT.md`, §7). Adaptar la plantilla.
 - [ ] **Relación con `BO_SINGULAR`:** decidir si se cita como trabajo previo de los mismos autores.
 
 ## Comprobado de forma automática
 
 | Qué | Cómo repetirlo |
 |---|---|
-| Cifras, tablas, figuras, citas y número de páginas | `python paper/check_numbers.py` |
+| **Todo lo que sigue, salvo recompilar Lean y Arb** | `python3 quality/gate.py` |
+| Cifras, tablas, figuras y citas | `python paper/check_numbers.py` |
 | Pruebas | `python -m pytest -q tests` |
-| Lean sin `sorry` ni axiomas propios | `cd lean && lake build && lake env lean AntiPinsker/Axioms.lean` |
+| Lean sin `sorry` ni axiomas propios | `python3 quality/gate.py --lean` |
 | Protocolo y código sin cambios | `sha256sum -c docs/PROTOCOL_EXPERIMENTS.sha256` |
 | Certificados con Arb | `python experiments/e2_certificates.py` |
 

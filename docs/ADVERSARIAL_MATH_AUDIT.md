@@ -1,6 +1,6 @@
 # Auditoría matemática adversarial
 
-Se revisó `THEORY.md` línea a línea buscando el paso que falla. Resultado: **ningún teorema cae, y doce pasos necesitaron corrección o una hipótesis explícita**. Todas las correcciones ya están en el texto.
+Se revisó `THEORY.md` línea a línea buscando el paso que falla. Resultado: **ningún teorema cae, y trece pasos necesitaron corrección o una hipótesis explícita**. Todas las correcciones ya están en el texto.
 
 La auditoría la hizo el mismo sistema que escribió las pruebas. No sustituye la lectura de un especialista externo.
 
@@ -20,6 +20,7 @@ La auditoría la hizo el mismo sistema que escribió las pruebas. No sustituye l
 | A10 | Teorema 5.1(b) | La primera versión daba $8\sqrt{v/T}$ con $v=\mathbb E y'^2$, dominado por tareas fáciles: garantía cierta e inútil ($T\gg n^{1+\bar\alpha}$). Los pilotos de la Fase 4 lo confirmaron | Cota localizada con $v_L$, y consistencia frente al oráculo en (c) |
 | A11 | Teorema 2.3, umbrales lejanos | Se decía que el factor «diverge» para $\lvert\tau\rvert>C\sqrt{\log n}$. Si $d(P)\ne0$ solo es tan grande como se quiera al crecer $C$ | Enunciado corregido; el argumento no cambia |
 | A12 | Proposición 1.7, lectura | Se daba la cota $n^{-1/2}$ en $\mathcal X$ general sin decir que la tasa bajo $G$ en $\mathcal X$ infinito es desconocida. Hallado al hacer de revisor en la Fase 5 | Corolario 1.8: la brecha se demuestra en conjuntos finitos. Límite explícito en el resto |
+| A13 | Teorema 3.1(b), existencia de $s^*$ | El enunciado admitía $A\ne B$ cualesquiera, pero la prueba usa que coinciden los momentos bajos. Con medias distintas es falso: $C(s)/s$ decrece y no hay óptimo positivo. Hallado al releer como revisor para el control de calidad | Hipótesis $A,B\in\mathcal M_{2m}$ y contraejemplo. Las parejas y las cifras no cambian: todas están en la clase |
 
 ## 2. Puntos que pedía la especificación
 

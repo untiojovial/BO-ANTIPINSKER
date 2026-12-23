@@ -56,8 +56,18 @@ El artículo lo dice en el resumen, en §1.3, en §8 y en la discusión.
 | R11 | Lean solo cubre $2m=6$ y el empate en 0 | Cierta | Alcance detallado en el Apéndice C |
 | R12 | Un solo repositorio real y ningún robot | Cierta, sin arreglo aquí | Limitaciones 5 y 6 |
 | R13 | El exponente del Teorema 7.1(c) podría no ser óptimo | Cierta | Problema abierto (i) |
+| R14 | El Teorema 5.1(b) admitía dos leyes cualesquiera. Con medias distintas es **falso**: no hay reparto óptimo positivo | **Válida, error matemático** | Hipótesis $A,B\in\mathcal M_{2m}$, contraejemplo y prueba automática. Las cifras no cambian |
+| R15 | «En todo conjunto finito» olvidaba que la covarianza debe ser no singular | Válida | Añadido en el resumen y en §1.1 |
+| R16 | La introducción decía que una sola ley alcanza $c^*$ con todos los datos. Con datos ruidosos solo se demuestra que el fallo real no es menor que el declarado | **Válida** | Frase corregida según el Teorema 6.1(b) |
+| R17 | «Tan bueno como conocer el prior» sin decir que hace falta un archivo que crezca con $n$ | Válida | Condición añadida en §1.1 |
 
-## 6. Dictamen
+## 6. Control automático
+
+`quality/gate.py` vuelve a comprobar esta tabla antes de cada subida. Cada objeción R1–R17 tiene al menos una regla; si se añade una fila sin regla, el control falla.
+
+**Lo que no puede hacer:** juzgar si una demostración es correcta o si el resultado interesa. R14 la encontró una lectura, no el programa. Por eso, si cambia el enunciado de un teorema, el control se detiene hasta que alguien lo repase y lo selle.
+
+## 7. Dictamen
 
 **Lo más sólido** es el Teorema 3.4 con su constante exacta, la clasificación del Teorema 4.2 y el fallo oculto con todos los datos a la vez.
 

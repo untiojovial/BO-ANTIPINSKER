@@ -73,7 +73,7 @@ def build():
     # --- peor riesgo
     D = {(r["orden"], r["n"]): r for r in J("e1f_worst")["tabla"] if r["z0"] == 0}
     rows = [[o, f"{D[o,100]['lam']:.4f}"] + [f"{D[o,n]['normalizado']:.4f}" for n in (100, 1000, 10000)] + [f"{D[o,n]['cociente']:.1f}" for n in (100, 1000, 10000)] for o in (2, 4, 6, 10, 20, 40)]
-    T["worst"] = table("rrrrrrrr", ["& & \\multicolumn{3}{c}{normalised worst risk, $n=$} & \\multicolumn{3}{c}{ratio to Gaussian prior, $n=$}", "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}", "$2m$ & $\\lambda_m(0)$ & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$"], rows,
+    T["worst"] = table("rrrrrrrr", ["& & \\multicolumn{3}{c}{normalized worst risk, $n=$} & \\multicolumn{3}{c}{ratio to Gaussian prior, $n=$}", "\\cmidrule(lr){3-5}\\cmidrule(lr){6-8}", "$2m$ & $\\lambda_m(0)$ & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$"], rows,
                        "Largest Bayes risk over $\\Mtm$ at $z_0=0$, computed by linear programming, multiplied by $\\sqrt n/c_*$, and its ratio to the Bayes risk of the Gaussian prior.", "worst")
     # --- arrepentimiento simple
     pol = ("UCB", "KG", "EI-MC"); best = lambda d: min(d[p][0] for p in pol if p in d); rows, gap, near = [], [], []

@@ -14,7 +14,7 @@ Artículo: [`paper/main.pdf`](paper/main.pdf)
 |---|---|---|
 | 1 | $\sqrt n\,\sup_P R_n^*(P)\to c_*\,\sigma\,\lambda_m(z_0)$ en el despliegue de un diseño | Demostrado. Cota inferior con $2m=6$ en Lean |
 | 2 | El precio de no saber cuál de dos priors es el verdadero depende de la asimetría local junto al empate | Demostrado. Casos finitos certificados con Arb |
-| 3 | El número óptimo de lecturas por tarea pasada es proporcional a $\sigma^2$ | Demostrado |
+| 3 | Para distinguir dos poblaciones con los mismos momentos bajos, el número óptimo de lecturas por tarea pasada es proporcional a $\sigma^2$ | Demostrado |
 | 4 | Un certificado gaussiano del 1 % puede ocultar un 15,6 %, 6,2 % o 4,7 % de fallo con 2, 4 o 6 momentos correctos | Demostrado. Valores con Arb |
 | 5 | El exceso de un umbral aprendido de $T$ tareas pasadas (`SING-EB-BO`) sobre el mejor umbral fijo es como mucho del orden de $T^{-1/2}$ | Demostrado. Con miles de tareas ayuda en datos sintéticos sesgados; en los reales, no |
 
@@ -31,6 +31,7 @@ Artículo: [`paper/main.pdf`](paper/main.pdf)
 | `docs/LEAN_STATUS.md`, `lean/` | Formalización y su alcance |
 | `paper/` | Artículo, auditoría como Revisor 2 y lista de envío |
 | `src/`, `experiments/`, `results/`, `tests/` | Código, ejecuciones, salidas y pruebas |
+| `quality/` | Control de calidad automático |
 
 ## Reproducir
 
@@ -47,6 +48,16 @@ $PY paper/make_numbers.py && $PY paper/make_figures.py
 ```
 
 `check_numbers.py` falla si alguna cifra, tabla o figura del artículo no coincide con `results/`.
+
+## Control de calidad
+
+`python3 quality/gate.py` repasa el artículo como lo haría un revisor: cifras, PDF, redacción, objeciones ya resueltas, enunciados, protocolo, Lean y pruebas. Tarda medio minuto.
+
+- **Con Claude Code** se ejecuta solo: impide un `git push` que no pase y, si un cambio lo rompe, devuelve el trabajo a Claude para que lo corrija antes de terminar. Está en `.claude/settings.json`.
+- **Con git a mano**, actívalo una vez: `git config core.hooksPath .githooks`.
+- **Si cambias un teorema**, repasa su prueba y después ejecuta `python3 quality/gate.py --sellar`.
+
+Que pase no garantiza que el artículo se acepte. Lo que solo puede hacer una persona está en `paper/SUBMISSION_CHECKLIST.md`.
 
 ## Relación con `BO_SINGULAR`
 

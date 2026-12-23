@@ -1,0 +1,20 @@
+{
+  "lem:cms": {"conocido": true, "tests": ["test_christoffel_y_cms"], "lean": ["dual_bound"], "sello": "ca31f2f6cb6c94c9"},
+  "lem:fibre": {"teoria": "Lema 1.1", "tests": ["test_fibras_conservan_momentos_conjuntos"], "lean": ["fibre_moment", "joint_moment"], "sello": "6133f9c113bfe649"},
+  "lem:blackwell": {"teoria": "Lema 1.2", "tests": ["test_lema_1_2_trayectoria_adaptativa"], "lean": ["blackwell", "adaptive_two_point"], "sello": "e9958251e181eac8"},
+  "lem:second": {"teoria": "Lema 1.3", "tests": ["test_lema_1_3_segunda_diferencia"], "lean": ["second_difference", "kink"], "sello": "4d94e2a4bc1efc0e"},
+  "thm:anti": {"teoria": "Teorema 1.4", "tests": ["test_teorema_1_4_y_1_5", "test_caso_degenerado_se_aproxima"], "lean": ["anti_pinsker", "anti_pinsker_rate"], "sello": "c1dc803de1d0465d"},
+  "cor:exact": {"teoria": "Corolario 1.5", "tests": ["test_teorema_1_4_y_1_5"], "sello": "1251e889c5f1f0cb"},
+  "prop:kink": {"teoria": "Proposición 1.6", "tests": ["test_proposicion_1_6_sin_quiebro"], "sello": "8b0911ddd4ff85da"},
+  "prop:universal": {"teoria": "Proposición 1.7", "sello": "a093a607fd4d199b"},
+  "cor:finite": {"teoria": "Corolario 1.8", "tests": ["test_corolario_1_8_conjuntos_finitos"], "sello": "4b09e7ee4cf289e2"},
+  "lem:complete": {"teoria": "Lema 2.1", "sello": "986413661240ddc4"},
+  "lem:local": {"teoria": "Lema 2.2", "tests": ["test_lema_2_2_asintoticas"], "sello": "af067248445229a6"},
+  "thm:phase": {"teoria": "Teorema 2.3", "tests": ["test_fases", "test_simetria_local_umbral_cero"], "sello": "33d1f6ceb07a7f06"},
+  "cor:kato": {"teoria": "Corolario 2.4", "tests": ["test_K_densidad_no_negativa_y_continua"], "sello": "b718cbb2da5476c8"},
+  "prop:realize": {"teoria": "Proposición 2.5", "tests": ["test_momentos_exactos"], "sello": "d726b91353cb9649"},
+  "prop:exp": {"teoria": "Proposición 2.6", "sello": "e7ab312b62848cdc"},
+  "thm:history": {"teoria": "Teorema 3.1", "tests": ["test_teorema_3_1_a_barrera", "test_teorema_3_1_b_el_reparto_necesita_medias_iguales", "test_chi2_baja_senal"], "lean": ["chi2_dilution_integral"], "sello": "55f67567966bce97"},
+  "thm:safety": {"teoria": "Teorema 4.1", "tests": ["test_teorema_4_1_b_una_sola_ley", "test_fallo_oculto_tres_metodos"], "lean": ["hidden_failure_two", "hidden_failure_four", "hidden_failure_six", "safety_blind"], "sello": "f9e59f3bffa770d4"},
+  "thm:eb": {"teoria": "Teorema 5.1", "tests": ["test_teorema_5_1_b"], "sello": "71defcb6c3081733"}
+}

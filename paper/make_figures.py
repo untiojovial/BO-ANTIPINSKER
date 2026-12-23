@@ -82,10 +82,10 @@ fig, ax = plt.subplots(1, 2, figsize=(6.4, 2.7), gridspec_kw=dict(width_ratios=[
 g = np.linspace(-1, 1, 401); X, Y = np.meshgrid(g, g); Z = np.where(X * Y < 0, np.minimum(abs(X), abs(Y)), 0)
 from matplotlib.colors import LinearSegmentedColormap
 cm = LinearSegmentedColormap.from_list("b", ["#ffffff", "#cce3fd", "#84b9f3", "#338ced", "#1757ac"])
-im = ax[0].pcolormesh(X, Y, Z, cmap=cm, vmin=0, vmax=1, rasterized=True); ax[0].grid(False)
+im = ax[0].contourf(X, Y, Z, levels=np.linspace(0, 1, 21), cmap=cm); im.set_edgecolor("face"); ax[0].grid(False)
 ax[0].axhline(0, color=INK2, lw=0.8); ax[0].axvline(0, color=INK2, lw=0.8); ax[0].plot([-1, 1], [-1, 1], **REF)
-ax[0].text(0.95, 0.3, "bounded", fontsize=7.5, ha="right"); ax[0].text(0.05, 0.66, "price $\\to1$\non diagonal", fontsize=6.5); ax[0].text(-0.95, -0.14, "polylog on axes", fontsize=6.5, color=INK2)
-ax[0].set(xlabel="$d(A)$", ylabel="$d(B)$", title="Exponent of the price"); cb = fig.colorbar(im, ax=ax[0], shrink=0.85); cb.outline.set_visible(False)
+ax[0].text(0.95, 0.3, "bounded", fontsize=7.5, ha="right"); ax[0].text(-0.6, -0.9, "price $\\to1$\non diagonal", fontsize=6.5); ax[0].text(-0.95, -0.14, "polylog on axes", fontsize=6.5, color=INK2)
+ax[0].set(xlabel="$d(A)$", ylabel="$d(B)$", title="Exponent of the price"); cb = fig.colorbar(im, ax=ax[0], shrink=0.85, ticks=[0, 0.25, 0.5, 0.75, 1]); cb.outline.set_visible(False)
 P = J("e1c_phase")["casos"]
 for c, i, lab in ((BLUE, 0, "opposite, $d=\\pm1/2$"), (ORANGE, 2, "opposite, $\\min|d|=1/4$"), (AQUA, 3, "balanced vs biased")):
     F = P[i]["filas"]; ax[1].plot([r["log10_n"] for r in F], [r["exponente"] for r in F], color=c, marker="o", label=lab); ax[1].axhline(P[i]["exponente_teorico"], **REF)

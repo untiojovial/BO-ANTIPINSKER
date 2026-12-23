@@ -192,3 +192,16 @@ def test_corolario_1_8_conjuntos_finitos():
         j = (f + rng.standard_normal(f.shape) / np.sqrt(k)).argmax(1); R.append((f.max(1) - f[np.arange(len(f)), j]).mean())
         assert R[-1] <= (D / (2 * k)).sum()
     assert 3.2 < R[0] / R[1] < 4.8 and 3.2 < R[1] / R[2] < 4.8
+
+
+def test_teorema_3_1_b_el_reparto_necesita_medias_iguales():
+    """Con medias distintas C(s)/s decrece desde Delta_1^2/8 y no hay s* positivo; con media y varianza iguales el maximo es interior."""
+    def C(s, A, B):
+        x = np.linspace(-12 - 4 * np.sqrt(s), 12 + 4 * np.sqrt(s), 20001); q = [sum(p * np.exp(-((x - np.sqrt(s) * t) ** 2) / 2) for t, p in L.items()) / np.sqrt(2 * np.pi) for L in (A, B)]
+        return -min(np.log((q[0] ** l * q[1] ** (1 - l)).sum() * (x[1] - x[0])) for l in np.linspace(0.02, 0.98, 97))
+    S = np.array([1e-2, 0.1, 0.3, 1, 3, 10, 30, 100])
+    r = np.array([C(s, {-1: 0.5, 1: 0.5}, {-1: 0.4, 1: 0.6}) / s for s in S])
+    assert (np.diff(r) < 0).all() and abs(r[0] / (0.2**2 / 8) - 1) < 0.02
+    A = {-0.5: 0.8, 2: 0.2}; B = {0.5: 0.8, -2: 0.2, }  # media 0 y varianza 1; soportes a distancia 1, asi que solo se mira s pequeno
+    assert abs(sum(t * p for t, p in A.items())) < 1e-12 and abs(sum(t * t * p for t, p in A.items()) - 1) < 1e-12
+    q = np.array([C(s, A, B) / s for s in (1e-2, 0.03, 0.1, 0.3)]); assert (np.diff(q) > 0).all() and q[0] < 0.05 * q[-1]

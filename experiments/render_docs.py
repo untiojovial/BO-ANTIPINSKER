@@ -1,4 +1,4 @@
-"""Rellena las tablas de docs/*.md entre <!-- tabla:X --> y <!-- /tabla --> a partir de results/*.json."""
+"""Rellena las tablas de docs/*.md entre <!-- tabla:X --> y <!-- /tabla --> a partir de results/*.json. Con --check solo compara."""
 import json, re, sys
 from pathlib import Path
 R = Path(__file__).resolve().parents[1]
@@ -126,8 +126,11 @@ def hpo():
 
 if __name__ == "__main__":
     T = dict(hipotesis=hipotesis, margen=margen, suite=suite, politicas=politicas, agarre=agarre, hpo=hpo, pairs=pairs, bo=bo, worst=worst, phase=phase, safety=safety, hist=hist, kink=kink)
+    mal = False
     for p in (R / "docs").glob("*.md"):
         s = p.read_text()
         t = re.sub(r"(<!-- tabla:(\w+) -->).*?(<!-- /tabla -->)", lambda m: f"{m[1]}\n{T[m[2]]()}\n{m[3]}", s, flags=re.S)
         if t != s:
-            p.write_text(t); print("actualizado", p.name)
+            mal = True; print("desfasado" if "--check" in sys.argv else "actualizado", p.name)
+            if "--check" not in sys.argv: p.write_text(t)
+    sys.exit("--check" in sys.argv and mal)

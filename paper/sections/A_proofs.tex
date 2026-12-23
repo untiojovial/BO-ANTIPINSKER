@@ -94,11 +94,11 @@ Outside this range, monotonicity bounds one of the terms below by its value at $
 
 \emph{Case III.} The same argument with both thresholds of the same sign: the ratio for $A$ at $\theta=|d(B)|$ is $(|d(B)|/|d(A)|)^{(1+\bar\alpha(A))/2}$, and no rule can use an asymptotically smaller $\theta$. If $|d(A)|=|d(B)|$ the limit is one.
 
-\emph{Case IV.} Pass to the limit with bounded $\tau$. The value is one if and only if a common minimiser exists. Under local symmetry
+\emph{Case IV.} Pass to the limit with bounded $\tau$. The value is one if and only if a common minimizer exists. Under local symmetry
 \[
 \frac{d}{d\tau}\big[J_\alpha(\tau)+J_\alpha(-\tau)\big]=\alpha\int_0^\infty v^\alpha[\varphi(\tau-v)-\varphi(\tau+v)]\,dv
 \]
-has the sign of $\tau$, so the unique minimiser is $\tau=0$ for every $\alpha$.
+has the sign of $\tau$, so the unique minimizer is $\tau=0$ for every $\alpha$.
 \end{proof}
 
 \subsection{Propositions~\ref{prop:realize} and~\ref{prop:exp}}\label{app:realize}
@@ -117,7 +117,7 @@ By Proposition~\ref{prop:realize} there are $A\in\Mtm$ without mass in $(z_0-\de
 \[
 w\!\int\!\rho_A\,dQ_A+(1-w)\!\int\!\rho_B\,dQ_B\ \ge\int\!(w\rho_A+(1-w)\rho_B)\,d(Q_A\wedge Q_B)\ \ge\ \inf_\pi\{w\rho_A+(1-w)\rho_B\}(1-\TV).
 \]
-Maximise over $w$ and use the minimax theorem, the risk set being convex and compact. The second inequality is Pinsker's inequality for total variation with $KL\le\chi^2$. The bound on $\chi_s^2$ is Lemma~9 of \citet{wuyang2020}: by Jensen's inequality the density of the standardised $Q_B^s$ is at least $e^{-s/2}\varphi$.
+Maximize over $w$ and use the minimax theorem, the risk set being convex and compact. The second inequality is Pinsker's inequality for total variation with $KL\le\chi^2$. The bound on $\chi_s^2$ is Lemma~9 of \citet{wuyang2020}: by Jensen's inequality the density of the standardized $Q_B^s$ is at least $e^{-s/2}\varphi$.
 
 \emph{(b).} The task average is sufficient and, up to scaling, its law depends on $s$ only. Chernoff's theorem \citep{chernoff1952} gives $\epsilon=e^{-TC(s)(1+o(1))}$. For existence, $C$ is continuous, and $C(s)/s\to0$ as $s\to0$ because $C(s)=O(\chi^2_s)=O(s^{2m+1})$. For $s\to\infty$, given $\epsilon'>0$ there is an interval of length $\epsilon'$ with mass $a>0$ under $A$ and $b>0$ under $B$, because the supports are at distance zero. By joint concavity of $\int q_A^\lambda q_B^{1-\lambda}$, this integral is at least $\min(a,b)e^{-s\epsilon'^2/8}$, so $C(s)\le s\epsilon'^2/8+\log(1/\min(a,b))$ and $\limsup C(s)/s\le\epsilon'^2/8$. At low signal, a second-order expansion and the Hermite expansion of $\chi^2$ give $C(s)\sim\chi^2_s/8\sim\Delta_{2m+1}^2s^{2m+1}/(8(2m+1)!)$, and the factor for $k=1$ follows.
 
@@ -127,7 +127,7 @@ Maximise over $w$ and use the minimax theorem, the risk set being convex and com
 
 \emph{(a)} is contained in Corollary~\ref{cor:exact}.
 
-\emph{(b).} Let $\bar U(\tau)=\E[(f(\hat x_+)-f(\hat x_-))\1\{U>\tau\}]=\E\hat U(\tau)$. Then $R(\tau)=\E[\max_xf-f(\hat x_-)]-\bar U(\tau)$, so minimising $R$ is maximising $\bar U$. For $|\tau|\le L$, tasks with $U_i>L$ always count and those with $U_i\le-L$ never do, so differences of $\hat U$ on $[-L,L]$ depend only on $y_i'\1\{|U_i|\le L\}$. Let $\hat U_L(\tau)=\frac1T\sum_iy_i'\1\{\tau<U_i\le L\}$ and $\bar U_L=\E\hat U_L$. Without the gate, the excess over the best threshold in $[-L,L]$ is at most $2\sup_{|\tau|\le L}|\hat U_L-\bar U_L|$. By symmetrisation its expectation is at most
+\emph{(b).} Let $\bar U(\tau)=\E[(f(\hat x_+)-f(\hat x_-))\1\{U>\tau\}]=\E\hat U(\tau)$. Then $R(\tau)=\E[\max_xf-f(\hat x_-)]-\bar U(\tau)$, so minimizing $R$ is maximizing $\bar U$. For $|\tau|\le L$, tasks with $U_i>L$ always count and those with $U_i\le-L$ never do, so differences of $\hat U$ on $[-L,L]$ depend only on $y_i'\1\{|U_i|\le L\}$. Let $\hat U_L(\tau)=\frac1T\sum_iy_i'\1\{\tau<U_i\le L\}$ and $\bar U_L=\E\hat U_L$. Without the gate, the excess over the best threshold in $[-L,L]$ is at most $2\sup_{|\tau|\le L}|\hat U_L-\bar U_L|$. By symmetrization its expectation is at most
 \[
 \frac4T\,\E\sup_\tau\Big|\sum_i\epsilon_iy_i'\1\{\tau<U_i\le L\}\Big| .
 \]

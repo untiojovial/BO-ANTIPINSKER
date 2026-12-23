@@ -1,5 +1,7 @@
 """Verifica el artículo: cifras, tablas y figuras regeneradas; ningún decimal tecleado a mano; citas, etiquetas y macros.
 
+El PDF, las páginas y el resto de controles están en quality/gate.py.
+
 Uso: check_numbers.py            (sale con código 1 si algo falla)
 """
 import hashlib, re, subprocess, sys, tempfile
@@ -37,9 +39,4 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run([sys.executable, str(P / "make_figures.py"), d], check=True, stderr=subprocess.DEVNULL)
     h = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     bad += [f"figura {f} no coincide" for f in sorted(have) if h(P / "figures" / f) != h(Path(d) / f)]
-log = P / "main.log"
-if log.exists():
-    L = log.read_text(errors="ignore"); pg = re.search(r"Output written on main.pdf \((\d+) pages", L); print("páginas:", pg and pg[1])
-    if "undefined" in L: bad.append("LaTeX: referencias sin definir")
-    if not pg or not 28 <= int(pg[1]) <= 38: bad.append("fuera del intervalo de 28 a 38 páginas")
 print("\n".join("FALLO " + b for b in bad) or "TODO COINCIDE"); sys.exit(bool(bad))

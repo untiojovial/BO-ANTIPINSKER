@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/quality/gate.py\"; [ -f \"$f\" ] || exit 0; in=$(cat); printf %s \"$in\" | python3 \"$f\" --hook push || case \"$in\" in *\"git push\"*) echo 'quality/gate.py esta roto: no se puede comprobar antes de subir' >&2; exit 2;; esac",
+            "timeout": 300
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/quality/gate.py\"; [ -f \"$f\" ] || exit 0; python3 \"$f\" --hook stop",
+            "timeout": 180,
+            "statusMessage": "Control de calidad del articulo"
+          }
+        ]
+      }
+    ]
+  }
+}

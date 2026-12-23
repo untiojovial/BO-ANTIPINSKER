@@ -205,7 +205,7 @@ Hay $T$ tareas pasadas independientes con márgenes $\Delta_i\sim P$ y $k$ lectu
 > $$\mathcal P_{n,T}(A,B)\ge\big(1-\mathrm{TV}((Q_A^s)^{\otimes T},(Q_B^s)^{\otimes T})\big)\,\mathcal P_n(A,B)\ \ge\ \Big(1-\sqrt{T\chi^2_s/2}\Big)\mathcal P_n(A,B),$$
 > y si $A,B$ comparten los momentos hasta orden $2m$, con varianza 1 y media 0, $\chi^2_s\le e^{s/2}\sum_{j>2m}\Delta_j^2s^j/j!$, con $\Delta_j$ la diferencia de momentos de orden $j$.
 >
-> **(b) Reparto.** Supóngase que los soportes de $A\ne B$ están a distancia cero. El exponente de Chernoff por tarea es una función $C(s)$ que solo depende de $s$. Para distinguir $A$ de $B$ con probabilidad de error $\epsilon\to0$ hacen falta $Tk=(1+o(1))\,\sigma^2\log(1/\epsilon)\,s/C(s)$ lecturas. El óptimo, ignorando que $k$ es entero, es
+> **(b) Reparto.** Sean $A\ne B$ de $\mathcal M_{2m}$ con soportes a distancia cero. El exponente de Chernoff por tarea es una función $C(s)$ que solo depende de $s$. Para distinguir $A$ de $B$ con probabilidad de error $\epsilon\to0$ hacen falta $Tk=(1+o(1))\,\sigma^2\log(1/\epsilon)\,s/C(s)$ lecturas. El óptimo, ignorando que $k$ es entero, es
 > $$k^*=\sigma^2s^*,\qquad s^*\in\arg\max_{s>0}C(s)/s,$$
 > que existe y es finito y positivo. Con $k=1$ y $\sigma\to\infty$ el presupuesto es mayor por un factor $\sim\dfrac{8(2m+1)!\,\max_s C(s)/s}{\Delta_{2m+1}^2}\,\sigma^{4m}$ si $\Delta_{2m+1}\ne0$.
 >
@@ -215,9 +215,11 @@ Hay $T$ tareas pasadas independientes con márgenes $\Delta_i\sim P$ y $k$ lectu
 $$w\!\int\!\rho_AdQ_A+(1-w)\!\int\!\rho_BdQ_B\ge\int(w\rho_A+(1-w)\rho_B)\,d(Q_A\wedge Q_B)\ge\inf_\pi\{w\rho_A+(1-w)\rho_B\}\,(1-\mathrm{TV}).$$
 Tomar el máximo en $w$ y usar el teorema minimax (convexidad del conjunto de riesgos). La segunda desigualdad es Pinsker con $KL\le\chi^2$. La cota de $\chi^2$ es el Lema 9 de Wu y Yang `[CONOCIDO]`: por Jensen, la densidad de $Q_B^s$, tipificada, es al menos $e^{-s/2}\phi$.
 
-*Prueba de (b).* La media de la tarea es suficiente y, multiplicada por constantes, su ley solo depende de $s$. El teorema de Chernoff da $\epsilon=e^{-TC(s)(1+o(1))}$ `[CONOCIDO]`. Existencia: $C$ es continua; $C(s)/s\to0$ cuando $s\to0$ porque $C(s)=O(\chi^2_s)=O(s^{2m+1})$; y $C(s)/s\to0$ cuando $s\to\infty$ si los soportes de $A$ y $B$ están a distancia cero, lo que se supone en (b). En efecto, dado $\epsilon>0$ hay un intervalo de longitud $\epsilon$ con masa $a>0$ de $A$ y $b>0$ de $B$; por la concavidad conjunta de $\int q_A^\lambda q_B^{1-\lambda}$, esta es $\ge\min(a,b)\,e^{-s\epsilon^2/8}$, luego $C(s)\le s\epsilon^2/8+\log(1/\min(a,b))$. Baja señal: $C(s)\sim\chi^2_s/8\sim\Delta_{2m+1}^2s^{2m+1}/(8(2m+1)!)$, por desarrollo de segundo orden y la expansión de $\chi^2$ en polinomios de Hermite.
+*Prueba de (b).* La media de la tarea es suficiente y, multiplicada por constantes, su ley solo depende de $s$. El teorema de Chernoff da $\epsilon=e^{-TC(s)(1+o(1))}$ `[CONOCIDO]`. Existencia: $C$ es continua; $C(s)/s\to0$ cuando $s\to0$ porque $C(s)=O(\chi^2_s)=O(s^{2m+1})$, que es donde se usa que $A,B\in\mathcal M_{2m}$; y $C(s)/s\to0$ cuando $s\to\infty$ si los soportes de $A$ y $B$ están a distancia cero, lo que se supone en (b). En efecto, dado $\epsilon>0$ hay un intervalo de longitud $\epsilon$ con masa $a>0$ de $A$ y $b>0$ de $B$; por la concavidad conjunta de $\int q_A^\lambda q_B^{1-\lambda}$, esta es $\ge\min(a,b)\,e^{-s\epsilon^2/8}$, luego $C(s)\le s\epsilon^2/8+\log(1/\min(a,b))$. Baja señal: $C(s)\sim\chi^2_s/8\sim\Delta_{2m+1}^2s^{2m+1}/(8(2m+1)!)$, por desarrollo de segundo orden y la expansión de $\chi^2$ en polinomios de Hermite.
 
 *Prueba de (c).* Convexidad de la clase; convexidad conjunta de $\chi^2$, que da $\chi^2(\eta a+(1-\eta)c\,\|\,\eta b+(1-\eta)c)\le\eta\chi^2(a\|b)$; y la cota de cola gaussiana. $\square$
+
+**La igualdad de medias es necesaria en (b).** Si las medias difieren, $C(s)/s\to\Delta_1^2/8>0$ cuando $s\to0$ y el máximo puede no alcanzarse: con $A=\{\pm1:\frac12,\frac12\}$ y $B=\{-1:\frac25,1:\frac35\}$, $C(s)/s$ es decreciente. `[NUM]`
 
 **Lectura.** El exponente $\sigma^{2(2m+1)}$ de la complejidad muestral es de Bandeira et al. `[CONOCIDO]`. Lo que se añade es el efecto en pérdida de decisión y el reparto.
 

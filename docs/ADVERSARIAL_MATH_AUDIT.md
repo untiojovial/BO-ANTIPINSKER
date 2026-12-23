@@ -1,6 +1,6 @@
 # Auditoría matemática adversarial
 
-Se revisó `THEORY.md` línea a línea buscando el paso que falla. Resultado: **ningún teorema cae, y once pasos necesitaron corrección o una hipótesis explícita**. Todas las correcciones ya están en el texto.
+Se revisó `THEORY.md` línea a línea buscando el paso que falla. Resultado: **ningún teorema cae, y doce pasos necesitaron corrección o una hipótesis explícita**. Todas las correcciones ya están en el texto.
 
 La auditoría la hizo el mismo sistema que escribió las pruebas. No sustituye la lectura de un especialista externo.
 
@@ -19,6 +19,7 @@ La auditoría la hizo el mismo sistema que escribió las pruebas. No sustituye l
 | A9 | Teorema 4.1(b) | El enunciado estaba mal cuantificado («para casi toda $w$ existe una ley») y fallaba si $\zeta$ es constante | Una sola ley; se excluye el caso $f(x^*)\perp f|_S$, cubierto por (a) |
 | A10 | Teorema 5.1(b) | La primera versión daba $8\sqrt{v/T}$ con $v=\mathbb E y'^2$, dominado por tareas fáciles: garantía cierta e inútil ($T\gg n^{1+\bar\alpha}$). Los pilotos de la Fase 4 lo confirmaron | Cota localizada con $v_L$, y consistencia frente al oráculo en (c) |
 | A11 | Teorema 2.3, umbrales lejanos | Se decía que el factor «diverge» para $\lvert\tau\rvert>C\sqrt{\log n}$. Si $d(P)\ne0$ solo es tan grande como se quiera al crecer $C$ | Enunciado corregido; el argumento no cambia |
+| A12 | Proposición 1.7, lectura | Se daba la cota $n^{-1/2}$ en $\mathcal X$ general sin decir que la tasa bajo $G$ en $\mathcal X$ infinito es desconocida. Hallado al hacer de revisor en la Fase 5 | Corolario 1.8: la brecha se demuestra en conjuntos finitos. Límite explícito en el resto |
 
 ## 2. Puntos que pedía la especificación
 

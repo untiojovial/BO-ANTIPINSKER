@@ -1,0 +1,140 @@
+\section{Proofs}\label{app:proofs}
+
+\subsection{Theorem~\ref{thm:anti}, degenerate centres}\label{app:degenerate}
+
+For $k\ge1$ let $\delta_k(w)$ be the first element of $\{1/k,1/(k+1),\dots\}$ with $h_m(z^*+\delta_k\pm\eps)\ne0$. It exists because $h_m$ has finitely many roots, and it is measurable. Repeat the argument of Section~\ref{sec:anti} with centre $z^*+\delta_k$, using only the first inequality of Lemma~\ref{lem:second}. As $k\to\infty$ the second difference $M_w(z^*+\delta_k+\eps)+M_w(z^*+\delta_k-\eps)-2M_w(z^*+\delta_k)$ converges, by continuity of $M_w$, to the one centred at $z^*$, which is at least $J_w(z^*)\eps$, and $\lambda_m$ is continuous. Fatou's lemma in $w$ gives \eqref{eq:anti}. \qed
+
+\subsection{Corollary~\ref{cor:exact}}\label{app:exact}
+
+\paragraph{(a), lower bound.} Take $\ell(f)=f(x_0)$. Then $e=K(\cdot,x_0)/s$, and $\|e\|_\infty=s$ by Cauchy--Schwarz and maximality. Here $w(x_0)=\mu(x_0)$ is constant, and $M_w(z)=(s(z-z_0))_+$, so $J_w=s$ at $z_0$. Theorem~\ref{thm:anti} with $t=t_*$ and continuity of $\lambda_m$ give $\liminf\ge c_*\sigma\lambda_m(z_0)$.
+
+\paragraph{(a), upper bound.} The stated rule has expected loss, given $z$,
+\[
+V_n(z)=s|z-z_0|\,\Phi\big(-\sqrt n\,s|z-z_0|/\sigma\big)\le\frac{c_*\sigma}{\sqrt n},
+\]
+and $V_n(z)\le s|z-z_0|e^{-ns^2\rho^2/(2\sigma^2)}$ when $|z-z_0|>\rho$. Therefore
+\[
+\sup_P\E_PV_n\ \le\ \frac{c_*\sigma}{\sqrt n}\sup_{P\in\Mtm}P(|Z-z_0|\le\rho)+Ce^{-cn}.
+\]
+The polynomial $p$ after Lemma~\ref{lem:cms}, centred at $z_0$, satisfies $p\ge1-\eta(\rho)$ on $|z-z_0|\le\rho$ with $\eta(\rho)\to0$, so the last supremum is at most $\lambda_m(z_0)/(1-\eta(\rho))$. Let $n\to\infty$ and then $\rho\to0$. Since $\sup_PR_n^*(P)\le\inf_\pi\sup_PR_n(P,\pi)$, both limits agree.
+
+\paragraph{(b).} With $\ell(f)=f(x_1)-f(x_2)$ and equal variances, $e(x_1)=s/2$ and $e(x_2)=-s/2$, so $\|e\|_\infty=s/2$. The slopes of $\max(w(x_1)+zs/2,w(x_2)-zs/2)$ jump by $J_w=s$. Theorem~\ref{thm:anti} gives $2c_*\sigma\lambda_m(z_0)$. With $n/2$ readings of each design the difference of means is $N(\Delta,4\sigma^2/n)$, and the upper bound of (a) applies with $2\sigma$ in place of $\sigma$.
+
+\paragraph{(c).} Under $G$ the risk of the sign rule is
+\[
+\int s|u|\,\Phi(-\sqrt n\,s|u|/\sigma)\,\varphi(z_0+u)\,du\ \sim\ \varphi(z_0)\,\frac{\sigma^2}{sn}\cdot2\int_0^\infty v\Phi(-v)\,dv ,
+\]
+and the last integral is $\frac14$. The Bayes threshold differs from that of the sign rule by $O(n^{-1/2})$ on the scale of $\sqrt n\,\bar y/\sigma$, which changes the risk by a factor $1+o(1)$. Here the reduction of Lemma~\ref{lem:blackwell} shows that no adaptive policy does better than reading $x_0$.
+
+\paragraph{(d).} We use that $\lambda_m(z)\asymp m^{-1/2}$ uniformly on compact sets. This is classical: by Plancherel--Rotach asymptotics \citep[Theorem~8.22.6]{szego1975}, $h_j(z)^2+h_{j+1}(z)^2\asymp j^{-1/2}$. More precisely $\sqrt m\,\lambda_m(z)\to\pi\varphi(z)$.
+
+\emph{Lower bound.} $G\in\MmK$ has risk at least $cs/\nu$, and Theorem~\ref{thm:anti} with $t=t_*$ gives $cs\,\nu^{-1/2}m^{-1/2}$, since the centres $z_0\pm t_*\nu^{-1/2}$ stay in a compact set for $\nu\ge1$.
+
+\emph{Upper bound.} By Lemma~\ref{lem:cms}(iii), for $\rho\le1$,
+\[
+\sup_PP(|Z-z_0|\le\rho)\ \le\ 2\varphi(0)\rho+2\sup_{|z-z_0|\le1}\lambda_m(z)\ \le\ C(\rho+m^{-1/2}).
+\]
+With $v=\sqrt\nu|z-z_0|$, $V_n=s\nu^{-1/2}v\Phi(-v)$. Summing over the layers $j\le v<j+1$ with $j+1\le\sqrt\nu$ gives at most $s\nu^{-1/2}\sum_j(j+1)\Phi(-j)\,C((j+1)\nu^{-1/2}+m^{-1/2})$, and the remainder is exponentially small in $\nu$. \qed
+
+\subsection{Propositions~\ref{prop:kink} and~\ref{prop:universal}, Corollary~\ref{cor:finite}}\label{app:kink}
+
+\begin{proof}[Proof of Proposition~\ref{prop:kink}]
+If $d$ is optimal at $\hat z$, the affine function $z\mapsto u(d,w+ze)$ lies below $M_w$ and touches it at $\hat z$, so it is its tangent there. Hence $r_z(d)=M_w(z)-M_w(\hat z)-M_w'(\hat z)(z-\hat z)\le\omega(|z-\hat z|)|z-\hat z|$, with $\omega$ the modulus of continuity of $M_w'$. A convex function without kinks is $C^1$. Its derivative is continuous, monotone and bounded, hence uniformly continuous, so $\omega$ is bounded and $\omega(0^+)=0$. Since $\hat z-z=\sigma g/(\sqrt n\|e\|_\infty)$ with $g\sim N(0,1)$,
+\[
+\sqrt n\,R_n\ \le\ \frac{\sigma}{\|e\|_\infty}\,\E\Big[|g|\,\omega\Big(\frac{\sigma|g|}{\sqrt n\|e\|_\infty}\Big)\Big]\ \to\ 0
+\]
+by dominated convergence. In the Lipschitz case $r_z(d)\le\frac L2(z-\hat z)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:universal}]
+Let $x_1\ne x_2$ and $\ell(f)=f(x_1)-f(x_2)$, so that $e(x_1)-e(x_2)=s>0$. Let $U_1\ni x_1$ and $U_2\ni x_2$ be disjoint closed neighbourhoods on which $e\ge a_1$ and $e\le a_2$, with $a_1-a_2\ge s/2$. Let $f_0\in C(\X)$ attain its maximum $1$ only at $x_1$ and $x_2$, with $f_0\le1-4\eta$ outside $U_1\cup U_2$. Since $\ell(f_0)=0$, the map $f\mapsto w=f-Ze$ sends neighbourhoods of $f_0$ into neighbourhoods of $f_0+c_0e$, with $c_0=\E\ell(f)/s$. By full support, $w$ is within $\eta'$ of $f_0+c_0e$ with positive probability. For such $w$ the function $\sup_{U_1}(w+ze)-\sup_{U_2}(w+ze)$ is continuous and increasing in $z$ and changes sign near $z=-c_0$. At its zero $z^*(w)$ the supremum over $\X$ is attained both in $U_1$ and in $U_2$, so $J_w(z^*)\ge a_1-a_2\ge s/2$. Apply Theorem~\ref{thm:anti}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:finite}]
+A nondegenerate Gaussian law on $\R^N$ has full support, so the lower bound is Proposition~\ref{prop:universal}. For the upper bound read each design $n'=\lfloor n/N\rfloor$ times and choose the largest average. If $x'$ is chosen when $x$ is optimal, the average at $x'$ is at least that at $x$, so
+\[
+R_n(G)\ \le\ \sum_{x\ne x'}\E\Big[\Delta_+\,\Phi\Big(-\sqrt{\tfrac{n'}2}\,\frac{\Delta_+}{\sigma}\Big)\Big],\qquad\Delta=f(x)-f(x').
+\]
+Since $K$ is positive definite, each $\Delta$ has a density bounded by some $D$, and each term is at most $D\int_0^\infty t\,\Phi(-\sqrt{n'/2}\,t/\sigma)\,dt=D\sigma^2/(2n')$.
+\end{proof}
+
+\subsection{Lemma~\ref{lem:complete} and Theorem~\ref{thm:phase}}\label{app:phase}
+
+\begin{proof}[Proof of Lemma~\ref{lem:complete}]
+The Bayes rule chooses $+$ when $\E[\Delta\mid\bar y]>0$. If the prior is nondegenerate, $\frac{d}{d\bar y}\E[\Delta\mid\bar y]=n\Var(\Delta\mid\bar y)>0$; if it is $\delta_a$ with $a\ne0$, the rule is constant. In both cases ties are null. The set of pairs $(R_A,R_B)$ over randomized rules is convex and compact, by weak-$*$ compactness of tests. The minimax value of the ratios is attained at a point that is optimal for some combination $wR_A/R_A^*+(1-w)R_B/R_B^*$ with $w\in[0,1]$, that is, by the Bayes rule of a prior proportional to a mixture of $A$ and $B$, which is unique and of threshold type.
+\end{proof}
+
+\begin{lemma}[Local integrals]\label{lem:local}
+Let $F(t)=P(0<\Delta\le t)\sim ct^\alpha$ with $\alpha>0$ and $\E|\Delta|<\infty$. Uniformly over $|\tau|\le C\sqrt{\log n}$,
+\[
+\int_{t>0} t\,\Phi(\tau-\sqrt n\,t)\,dF(t)=(1+o(1))\,c\,n^{-(1+\alpha)/2}J_\alpha(\tau).
+\]
+Moreover $J_\alpha(\tau)\sim\frac\alpha{1+\alpha}\tau^{1+\alpha}$ as $\tau\to\infty$ and $J_\alpha(\tau)\sim\alpha\Gamma(1+\alpha)\varphi(\tau)|\tau|^{-(2+\alpha)}$ as $\tau\to-\infty$.
+\end{lemma}
+\begin{proof}
+The part $t>\delta$ is at most $\E|\Delta|\,\Phi(\tau-\sqrt n\delta)$, smaller than any power of $n$. On $(0,\delta)$, $|F(t)-ct^\alpha|\le\eta ct^\alpha$ with $\eta\to0$ as $\delta\to0$. The function $g(t)=t\Phi(\tau-\sqrt nt)$ is log-concave, hence unimodal. Integrating by parts, the error is at most $\eta c\int t^\alpha|g'(t)|\,dt$ plus a negligible boundary term. In the variable $v=\sqrt nt$, let $\tilde g(v)=v\Phi(\tau-v)$ and let $v_\tau$ be its mode. Integrating by parts on each side of $v_\tau$,
+\[
+\int v^\alpha|\tilde g'|\ \le\ 2v_\tau^\alpha\tilde g(v_\tau)+\alpha\int v^{\alpha-1}\tilde g .
+\]
+The ratio $v_\tau^\alpha\tilde g(v_\tau)/\int v^{\alpha-1}\tilde g$ is continuous in $\tau$ and bounded at both ends: as $\tau\to\infty$, $v_\tau\le\tau+1$, $\tilde g(v_\tau)\le v_\tau$ and the integral is $\asymp\tau^{1+\alpha}$; as $\tau\to-\infty$, $v_\tau\asymp|\tau|^{-1}$ and both are $\asymp\varphi(\tau)|\tau|^{-(2+\alpha)}$. The relative error is therefore $O(\eta)$. The asymptotics of $J_\alpha$ are elementary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+By Lemma~\ref{lem:local}, uniformly over $|\tau|\le C\sqrt{\log n}$,
+\[
+R_P(\tau)=(1+o(1))\big[c_+n^{-(1+\alpha_+)/2}J_{\alpha_+}(\tau)+c_-n^{-(1+\alpha_-)/2}J_{\alpha_-}(-\tau)\big].
+\]
+Outside this range, monotonicity bounds one of the terms below by its value at $\pm C\sqrt{\log n}$, which exceeds $R_n^*(P)$ by a factor that is at least $(C^2/(2|d(P)|))^{(1+\bar\alpha)/2}(1-o(1))$ if $d(P)\ne0$ and diverges if $d(P)=0$. Since $C$ is arbitrary, such thresholds can be ignored below.
+
+\emph{Bayes risk.} Let $d>0$ and $\tau=-\sqrt{2\theta\log n}$. The first term is $n^{-(1+\alpha_+)/2-\theta+o(1)}$, and the second is $\sim c_-\frac{\alpha_-}{1+\alpha_-}(2\theta\log n/n)^{(1+\alpha_-)/2}$. If $\theta<d$, the first exceeds the announced value by a power of $n$. If $\theta=d(1+\eta)$, it is negligible and the second gives the announced value with $d(1+\eta)$ in place of $d$. Let $\eta\downarrow0$. If $d=0$ both terms have the same order and the minimum is over bounded $\tau$.
+
+\emph{Case I.} Let $d(A)>0>d(B)$. If $\tau\ge0$, monotonicity gives $R_A(\tau)\ge cn^{-(1+\alpha_+(A))/2}$, so $R_A(\tau)/R_n^*(A)\ge n^{d(A)-o(1)}$. If $\tau\le0$, likewise $R_B(\tau)/R_n^*(B)\ge n^{|d(B)|-o(1)}$. For the upper bound suppose $|d(B)|\le d(A)$ and take $\tau=-\sqrt{2d(A)(1+\eta)\log n}$: the ratio for $A$ is bounded and that for $B$ is $n^{|d(B)|+o(1)}$.
+
+\emph{Case II.} A threshold with a ratio for $B$ that grows more slowly than every power of $n$ satisfies $|\tau|\ge(1-o(1))\sqrt{2|d(B)|\log n}$, with the sign of $B$, because lowering $\theta$ below $|d(B)|$ costs a power of $n$. For $A$ this costs $(1+o(1))\,\hat c\frac\alpha{1+\alpha}|\tau|^{1+\alpha}n^{-(1+\alpha)/2}$. The Bayes rule of $B$, with $\eta\downarrow0$, attains it.
+
+\emph{Case III.} The same argument with both thresholds of the same sign: the ratio for $A$ at $\theta=|d(B)|$ is $(|d(B)|/|d(A)|)^{(1+\bar\alpha(A))/2}$, and no rule can use an asymptotically smaller $\theta$. If $|d(A)|=|d(B)|$ the limit is one.
+
+\emph{Case IV.} Pass to the limit with bounded $\tau$. The value is one if and only if a common minimiser exists. Under local symmetry
+\[
+\frac{d}{d\tau}\big[J_\alpha(\tau)+J_\alpha(-\tau)\big]=\alpha\int_0^\infty v^\alpha[\varphi(\tau-v)-\varphi(\tau+v)]\,dv
+\]
+has the sign of $\tau$, so the unique minimiser is $\tau=0$ for every $\alpha$.
+\end{proof}
+
+\subsection{Propositions~\ref{prop:realize} and~\ref{prop:exp}}\label{app:realize}
+
+\begin{proof}[Proof of Proposition~\ref{prop:realize}]
+Let $\varphi_\delta=\varphi\1_{|z-z_0|\ge\delta}$ and look for $(1-\eta)\rho=(1+q)\varphi_\delta$ with $q=\sum_{j\le2m}a_jz^j\1_{|z|\le R}$. The moment equations are linear in $a$, with matrix $\int_{|z|\le R}z^{i+j}\varphi_\delta$, positive definite with inverse bounded uniformly for small $\delta$. The right-hand side is $O(\delta+\eta)$, so $\|q\|_\infty\le\frac12$ for small $\delta$ and $\eta$, and $\rho$ is a law.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:exp}]
+By Proposition~\ref{prop:realize} there are $A\in\Mtm$ without mass in $(z_0-\delta,z_0)$ and with positive density on $(z_0,z_0+\delta)$, and $B$ with the reverse property. Reading $x_0$ and moving the threshold to $z_0\mp\delta/2$ shows that $R_n^*(A),R_n^*(B)\le Ce^{-cn}$. For the joint risk, reveal $w$ and apply Lemma~\ref{lem:blackwell}; only thresholds matter. If $\tau\ge0$, the first term of $R_A$ is at least its value at $\tau=0$, which is at least $c/n$ since $A$ has positive density to the right of $z_0$. If $\tau\le0$ the same holds for $R_B$.
+\end{proof}
+
+\subsection{Theorem~\ref{thm:history}}\label{app:history}
+
+\emph{(a).} For $w\in[0,1]$ and a policy $\pi=(\pi_h)$ let $\rho_P(h)$ be its risk ratios given the archive $h$, and let $Q_A,Q_B$ here be the laws of the archive. Then
+\[
+w\!\int\!\rho_A\,dQ_A+(1-w)\!\int\!\rho_B\,dQ_B\ \ge\int\!(w\rho_A+(1-w)\rho_B)\,d(Q_A\wedge Q_B)\ \ge\ \inf_\pi\{w\rho_A+(1-w)\rho_B\}(1-\TV).
+\]
+Maximise over $w$ and use the minimax theorem, the risk set being convex and compact. The second inequality is Pinsker's inequality for total variation with $KL\le\chi^2$. The bound on $\chi_s^2$ is Lemma~9 of \citet{wuyang2020}: by Jensen's inequality the density of the standardised $Q_B^s$ is at least $e^{-s/2}\varphi$.
+
+\emph{(b).} The task average is sufficient and, up to scaling, its law depends on $s$ only. Chernoff's theorem \citep{chernoff1952} gives $\epsilon=e^{-TC(s)(1+o(1))}$. For existence, $C$ is continuous, and $C(s)/s\to0$ as $s\to0$ because $C(s)=O(\chi^2_s)=O(s^{2m+1})$. For $s\to\infty$, given $\epsilon'>0$ there is an interval of length $\epsilon'$ with mass $a>0$ under $A$ and $b>0$ under $B$, because the supports are at distance zero. By joint concavity of $\int q_A^\lambda q_B^{1-\lambda}$, this integral is at least $\min(a,b)e^{-s\epsilon'^2/8}$, so $C(s)\le s\epsilon'^2/8+\log(1/\min(a,b))$ and $\limsup C(s)/s\le\epsilon'^2/8$. At low signal, a second-order expansion and the Hermite expansion of $\chi^2$ give $C(s)\sim\chi^2_s/8\sim\Delta_{2m+1}^2s^{2m+1}/(8(2m+1)!)$, and the factor for $k=1$ follows.
+
+\emph{(c).} Convexity of $\Mtm$; joint convexity of $\chi^2$, which gives $\chi^2(\eta a+(1-\eta)c\,\|\,\eta b+(1-\eta)c)\le\eta\,\chi^2(a\|b)$; and the Gaussian tail bound $\Phi(-x)\le e^{-x^2/2}$ at $x=\sqrt n\,g/2$. \qed
+
+\subsection{Theorem~\ref{thm:eb}}\label{app:eb}
+
+\emph{(a)} is contained in Corollary~\ref{cor:exact}.
+
+\emph{(b).} Let $\bar U(\tau)=\E[(f(\hat x_+)-f(\hat x_-))\1\{U>\tau\}]=\E\hat U(\tau)$. Then $R(\tau)=\E[\max_xf-f(\hat x_-)]-\bar U(\tau)$, so minimising $R$ is maximising $\bar U$. For $|\tau|\le L$, tasks with $U_i>L$ always count and those with $U_i\le-L$ never do, so differences of $\hat U$ on $[-L,L]$ depend only on $y_i'\1\{|U_i|\le L\}$. Let $\hat U_L(\tau)=\frac1T\sum_iy_i'\1\{\tau<U_i\le L\}$ and $\bar U_L=\E\hat U_L$. Without the gate, the excess over the best threshold in $[-L,L]$ is at most $2\sup_{|\tau|\le L}|\hat U_L-\bar U_L|$. By symmetrisation its expectation is at most
+\[
+\frac4T\,\E\sup_\tau\Big|\sum_i\epsilon_iy_i'\1\{\tau<U_i\le L\}\Big| .
+\]
+Conditionally on the data and after sorting by $U_i$, the supremum is over partial sums of a martingale; tied groups are traversed as a whole, which can only reduce the supremum. Doob's maximal inequality in $L^2$ bounds the conditional expectation by $2(\sum_iy_i'^2\1\{|U_i|\le L\})^{1/2}$, and Jensen's inequality gives $8\sqrt{v_L/T}$. When the gate acts, the empirical gain given up is less than $\frac gT(\sum_iy_i'^2\1\{|U_i|\le L\})^{1/2}$, whose expectation is at most $g\sqrt{v_L/T}$.
+
+\emph{(c).} By Theorem~\ref{thm:phase} the optimal threshold satisfies $|\tau^*|\le(1+o(1))\sqrt{2|d(P)|\log n}<L$. If $|U|=\sqrt n|\bar y|\le L$, then $|\Delta|\le C\sqrt{\log n/n}$ except with probability smaller than any prescribed power of $n$, for $C$ large. Hence
+\[
+v_L\ \le\ C'\,\frac{\log n}n\,P\big(|\Delta|\le C\sqrt{\log n/n}\big)+o(n^{-A})\ \le\ n^{-1-\alpha_{\min}/2}(\log n)^{c'} .
+\]
+Since $R_n^*(P)\ge cn^{-(1+\bar\alpha)/2}$, the relative excess is at most $(\log n)^{c''}(n^{\bar\alpha-\alpha_{\min}/2}/T)^{1/2}$. \qed

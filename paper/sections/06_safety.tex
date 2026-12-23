@@ -1,0 +1,39 @@
+\section{Hidden failure of Gaussian certificates}\label{sec:safety}
+
+\begin{theorem}[Hidden failure]\label{thm:safety}
+Let $x^*\in\X$ and let $S\subset\X$ be finite with $s_\perp^2=\Var_G(f(x^*)\mid f|_S)>0$. Let $\delta\in(0,\frac12)$, $z_\delta=\Phi^{-1}(\delta)$ and $c^*(2m,\delta)=\Lambda_m(z_\delta)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Without data.} If the Gaussian model assigns probability $\delta$ to the event $\{f(x^*)\le\tau\}$, then
+\[
+\sup_{P\in\MmK}P(f(x^*)\le\tau)=c^*(2m,\delta).
+\]
+The supremum is attained if $h_m(z_\delta)\ne0$.
+\item \emph{With data, for all data sets at once.} Suppose that $f(x^*)$ and $f|_S$ are not independent under $G$. There is \emph{one} law $P_{\rm fail}\in\MmK$ such that, for every policy that observes only points of $S$ and every data set $D_n$,
+\[
+P_{\rm fail}(f(x^*)\le\tau\mid D_n)=\E_G[\Lambda_m(\zeta)\mid D_n]\ \ge\ \E_G[\Phi(\zeta)\mid D_n]=P_G(f(x^*)\le\tau\mid D_n),
+\]
+with $\zeta=(\tau-\E_G[f(x^*)\mid f|_S])/s_\perp$. If the data determine $f|_S$ without error, the true failure probability is exactly $c^*(2m,\delta(D_n))$, with $\delta(D_n)$ the one declared by the GP.
+\item \emph{The margin that does certify.} Let $z_{2m}(\delta)=-\sup\{z:\Lambda_m(z)\le\delta\}$. If $\mu(x^*)-z_{2m}(\delta)\sqrt{K(x^*,x^*)}\ge\tau$, then $P(f(x^*)<\tau)\le\delta$ for all $P\in\MmK$, and no smaller margin has this property. For $2m=2$ this is Cantelli's inequality, $z_2(\delta)=\sqrt{(1-\delta)/\delta}$. For fixed $m$ and $\delta\to0$, $z_{2m}(\delta)\sim(m!/\delta)^{1/(2m)}$, against $\sqrt{2\log(1/\delta)}$ for the Gaussian model.
+\item $0\le c^*(2m,\delta)-\delta\le\lambda_m(z_\delta)=O(m^{-1/2})$ for fixed $\delta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Parts (a) and (c) are Lemma~\ref{lem:cms} for the standardised marginal, which belongs to $\Mtm$; Lemma~\ref{lem:fibre} with $\ell(f)=f(x^*)$ realises the extremal law by a process. In (c), $\Lambda_m(-z)$ is the mass of the smallest node as soon as $-z$ lies to the left of the roots of $h_m$, so it equals $\lambda_m(-z)\sim m!/z^{2m}$.
+
+(b) Let $Z=(f(x^*)-\E_G[f(x^*)\mid f|_S])/s_\perp$ and $e=\Cov_G(f(\cdot),Z)$. Since $Z$ is independent of $f|_S$, $e=0$ on $S$. On the fibre $f=w+Ze$ we have $f|_S=w|_S$, so the data depend only on $w$ and the noise. Take $\kappa(w,\cdot)=\can_{\zeta(w)}$, except for the $w$ with $h_m(\zeta(w))=0$, a null set because $\zeta$ is a nondegenerate Gaussian variable, where we take $N(0,1)$. Given $w$, $P(f(x^*)\le\tau)=P(Z\le\zeta(w))=\Lambda_m(\zeta(w))$, and the law of $w$ given $D_n$ is the same under $P_{\rm fail}$ and $G$. The inequality is $\Lambda_m\ge\Phi$, which holds because $N(0,1)\in\Mtm$. Part (d) is Lemma~\ref{lem:cms}(iii) with the estimate of $\lambda_m$ in Appendix~\ref{app:exact}.
+\end{proof}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/safety.pdf}
+\caption{Left: largest true failure probability hidden behind a declared one. Right: margin, in prior standard deviations, required to certify a given failure probability using $2m$ moments.}
+\label{fig:safety}
+\end{figure}
+
+\input{tables/safety}
+
+The marginal statement (a) is classical. The new element is (b): a single prior with the correct moments up to order $2m$ defeats the Gaussian certificate for every data set collected away from $x^*$, however large. Table~\ref{tab:safety} and Figure~\ref{fig:safety} give the values, computed in closed form, checked by linear and semidefinite programming, and enclosed by ball arithmetic.
+
+\paragraph{Scope.} Three limits must be kept in mind. First, $c^*$ is not the supremum over the class of the posterior failure probability at a \emph{given} data set, which can be one for specially chosen laws. Second, the theorem does not contradict the guarantee of \textsc{SafeOpt}, which assumes a bounded RKHS norm \citep{berkenkamp2021}. Third, the gap closes as $m$ grows, slowly for moderate $\delta$ (part (d)).
+
+\paragraph{Input uncertainty.} Two laws of an input perturbation with the same moments up to order $2m$ give the same unscented transform of order at most $2m$, since its nodes and weights are functions of those moments. The probability that the perturbation exceeds a slip threshold can still be $c^*(2m,\delta)$ instead of $\delta$. Section~\ref{sec:grasp} measures this in a grasping model.

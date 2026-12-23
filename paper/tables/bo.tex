@@ -1,0 +1,33 @@
+% generado por make_numbers.py
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{2}{c}{biased laws} & \multicolumn{2}{c}{balanced laws and GP}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Base policy & $T$ & change & 95\% CI & change & 95\% CI\\
+\midrule
+GP-EI & 400 & $+2.3$ & $[1.4,\ 3.3]$ & $+0.7$ & $[0.4,\ 1.0]$\\
+ & 1600 & $+0.3$ & $[-0.4,\ 1.0]$ & $+0.1$ & $[-0.0,\ 0.3]$\\
+ & 6400 & $-0.6$ & $[-1.2,\ 0.0]$ & $0.0$ & $[-0.1,\ 0.1]$\\
+\midrule
+Student-$t$ EI & 400 & $+1.3$ & $[0.7,\ 1.9]$ & $+0.9$ & $[0.4,\ 1.3]$\\
+ & 1600 & $-0.1$ & $[-0.5,\ 0.3]$ & $+0.3$ & $[0.1,\ 0.5]$\\
+ & 6400 & $-0.7$ & $[-1.3,\ -0.2]$ & $+0.0$ & $[-0.1,\ 0.1]$\\
+\midrule
+GP-KG & 400 & $+1.8$ & $[0.4,\ 3.3]$ & $+1.1$ & $[0.6,\ 1.6]$\\
+ & 1600 & $-3.3$ & $[-4.9,\ -1.8]$ & $+0.8$ & $[0.2,\ 1.3]$\\
+ & 6400 & $-6.5$ & $[-8.8,\ -4.2]$ & $0.0$ & $[-0.3,\ 0.2]$\\
+\midrule
+GP-MCMC & 400 & $-0.4$ & $[-1.6,\ 0.8]$ & $+1.3$ & $[0.8,\ 1.8]$\\
+ & 1600 & $-7.0$ & $[-8.7,\ -5.2]$ & $+0.6$ & $[0.2,\ 1.0]$\\
+ & 6400 & $-11.2$ & $[-13.6,\ -8.7]$ & $+0.2$ & $[-0.2,\ 0.6]$\\
+\midrule
+GP-UCB & 400 & $-2.9$ & $[-4.1,\ -1.7]$ & $+1.6$ & $[1.1,\ 2.0]$\\
+ & 1600 & $-9.6$ & $[-11.8,\ -7.4]$ & $+0.9$ & $[0.3,\ 1.5]$\\
+ & 6400 & $-14.9$ & $[-17.7,\ -12.1]$ & $+0.3$ & $[-0.3,\ 0.9]$\\
+\bottomrule
+\end{tabular}
+\caption{Eight-point BO, $n=100$, $\sigma=0.1$: change (\%) in simple regret when \sing\ is added to a base policy, pooled over two kernels and $2m=2,4,6$. Negative is better.}
+\label{tab:bo}
+\end{table}

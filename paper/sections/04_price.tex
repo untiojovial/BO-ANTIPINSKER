@@ -1,0 +1,74 @@
+\section{The price of not knowing the prior}\label{sec:price}
+
+Theorem~\ref{thm:anti} is a statement about absolute risk. We now compare with the policy that knows the prior, for two \emph{fixed} priors. By Lemma~\ref{lem:blackwell} it suffices, for deployment at a design of maximal variance, to study the \emph{margin game}: observe $n$ variables $N(\Delta,1)$, decide the sign of $\Delta$ and lose $|\Delta|$ if wrong. Two designs of equal variance reduce to the same game with $n/4$ in place of $n$.
+
+\begin{lemma}[Complete class]\label{lem:complete}
+For every prior with $\E|\Delta|<\infty$ not concentrated at $0$, the Bayes rule is almost surely unique and has the form ``choose $+$ if $\sqrt n\,\bar y>\tau$'', $\tau\in[-\infty,\infty]$. Consequently, if $R_n^*(A),R_n^*(B)>0$,
+\[
+\Price_n(A,B)=\min_{\tau}\max_{P\in\{A,B\}}\frac{R_P(\tau)}{R_n^*(P)},
+\]
+where $R_P(\tau)=\int_{\Delta>0}\Delta\,\Phi(\tau-\sqrt n\Delta)\,dP+\int_{\Delta<0}|\Delta|\,\Phi(-\tau-\sqrt n|\Delta|)\,dP$.
+\end{lemma}
+
+The first term of $R_P(\tau)$ increases in $\tau$ and the second decreases. This monotonicity is what makes the finite-$n$ certificates of Appendix~\ref{app:cert} possible.
+
+\begin{theorem}[Phase diagram]\label{thm:phase}
+Let $A,B$ be fixed laws with $P(0<\Delta\le t)\sim c_+t^{\alpha_+}$ and $P(-t\le\Delta<0)\sim c_-t^{\alpha_-}$ as $t\downarrow0$, with positive finite exponents, and let
+\[
+d(P)=\tfrac12(\alpha_-(P)-\alpha_+(P)).
+\]
+Write $J_\alpha(\tau)=\alpha\int_0^\infty v^\alpha\Phi(\tau-v)\,dv$.
+
+\smallskip\noindent\emph{Bayes risk.} If $d(P)\ne0$, let $\bar\alpha$ be the larger exponent and $\bar c$ its constant. Then
+\[
+R_n^*(P)\sim\bar c\,\frac{\bar\alpha}{1+\bar\alpha}\Big(\frac{2|d(P)|\log n}{n}\Big)^{(1+\bar\alpha)/2}.
+\]
+If $d(P)=0$, then $R_n^*(P)\sim\varrho_P\,n^{-(1+\alpha)/2}$ with $\varrho_P=\min_\tau[c_+J_\alpha(\tau)+c_-J_\alpha(-\tau)]$.
+
+\smallskip\noindent\emph{Price.}
+\begin{enumerate}[label=\textbf{\Roman*.},leftmargin=*]
+\item If $d(A)d(B)<0$, then $\Price_n(A,B)=n^{\min(|d(A)|,|d(B)|)+o(1)}$.
+\item If $d(A)=0\ne d(B)$, then $\Price_n(A,B)\sim\dfrac{\hat c}{\varrho_A}\dfrac{\alpha}{1+\alpha}(2|d(B)|\log n)^{(1+\alpha)/2}$, where $\alpha$ is the exponent of $A$ and $\hat c$ its constant on the side that the Bayes rule of $B$ sacrifices.
+\item If $d(A)d(B)>0$ and $|d(A)|\le|d(B)|$, then $\Price_n(A,B)\to(|d(B)|/|d(A)|)^{(1+\bar\alpha(A))/2}$.
+\item If $d(A)=d(B)=0$, then $\Price_n(A,B)\to\min_\tau\max_P\varrho_P^{-1}[c_+J_\alpha(\tau)+c_-J_\alpha(-\tau)]<\infty$.
+\end{enumerate}
+In particular $\Price_n(A,B)\to1$ if and only if $d(A)=d(B)\ne0$, or $d(A)=d(B)=0$ and the two limit problems share an optimal threshold. The latter always holds when both laws are \emph{locally symmetric} ($\alpha_+=\alpha_-$ and $c_+=c_-$), whether or not their densities are bounded, and even if their exponents differ.
+\end{theorem}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/phase.pdf}
+\caption{Left: exponent of $n$ in the price as a function of $d(A)$ and $d(B)$. The price is polylogarithmic on the axes, bounded where the signs agree, and tends to one on the diagonal. Right: numerical exponent up to $n=10^{1000}$ (log-domain quadrature); dashed lines are the predicted limits.}
+\label{fig:phase}
+\end{figure}
+
+The proof is in Appendix~\ref{app:phase}. The mechanism is short. With threshold $\tau=-\sqrt{2\theta\log n}$ the oracle gives up the side with little mass near the tie in order to make fewer errors on the other. If $A$ and $B$ favour opposite sides, every common threshold is wrong by a power of $n$ for one of them.
+
+\begin{corollary}[Relation to bounded densities]\label{cor:kato}
+If both laws have a density that is continuous and \emph{positive} at the tie, the price tends to one. If the density is continuous, bounded and compactly supported but vanishes at the tie, case I can occur, and then the price diverges as a power of $n$.
+\end{corollary}
+\begin{proof}
+In the first case $\alpha_\pm=1$ and $c_+=c_-$. For the second, densities behaving as $t$ on one side and as $t^2$ on the other give $(\alpha_+,\alpha_-)=(2,3)$, $d=\frac12$, and the mirror image gives $d=-\frac12$.
+\end{proof}
+
+There is no contradiction with \citet{kato2025}. In the second case the Bayes constant in that work is zero, and its conclusion is $R=o(1/n)$, which does not concern the ratio.
+
+\begin{proposition}[Every regime occurs under matched moments]\label{prop:realize}
+For all $m$ and $z_0$ and every compactly supported law $\nu$ on $\R$ there are $\eta,\delta>0$ and a law $\rho$ without mass in $(z_0-\delta,z_0+\delta)$ with $\eta\nu_\delta+(1-\eta)\rho\in\Mtm$, where $\nu_\delta$ is the image of $\nu$ under a contraction into $(z_0-\delta,z_0+\delta)$. With Lemma~\ref{lem:fibre}, the four cases of Theorem~\ref{thm:phase} occur in $\MmK$ for every nonzero $K$, for deployment at a design of maximal variance.
+\end{proposition}
+
+\begin{proposition}[The ratio over the whole class is exponential]\label{prop:exp}
+For deployment at any $x_0$ with $K(x_0,x_0)>0$ and any threshold there is $c>0$ with
+$\inf_\pi\sup_{P\in\MmK}R_n(P,\pi)/R_n^*(P)\ge e^{cn}$ for large $n$.
+\end{proposition}
+
+Proposition~\ref{prop:exp} explains why Theorem~\ref{thm:anti} is stated in absolute risk: oracles of laws with a gap at the tie are almost never wrong, and the ratio becomes uninformative. Proofs are in Appendix~\ref{app:realize}.
+
+\paragraph{Certified finite-sample prices.} Table~\ref{tab:pairs} and Figure~\ref{fig:price} give lower bounds on $\Price_n(A,B)$ for four explicit pairs with rational parameters, each with \emph{exactly} the Gaussian moments up to order $2$, $4$ and $6$. In pair O the two laws have no mass on opposite sides of the tie. In P the exponents are $(\frac12,\frac32)$ and the mirror image (case I, $d=\pm\frac12$). In K the densities are continuous near the tie (case I). In S one law is balanced and the other biased (case II). For P, K and S the price does not change between two, four and six moments in any computed digit: it depends on the local shape at the tie, which moments do not determine. At $n=10^4$ and $2m=4$ no policy can guarantee a ratio below \priceP\ for P, \priceK\ for K and \priceS\ for S. The sign rule pays \priceGPP\ for P, close to the floor, but \priceGPS\ for S, where a policy designed for both laws would do much better.
+
+\input{tables/pairs}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/price.pdf}
+\caption{Certified lower bounds on the price for every policy. Left: pairs P, K and S; circles, squares and diamonds are $2m=2,4,6$ and coincide. Right: pair O, whose price is exponential.}
+\label{fig:price}
+\end{figure}

@@ -182,3 +182,13 @@ def test_umbral_optimo_por_fuerza_bruta():
         t = fit_threshold(U, y); val = lambda s: y[U > s].sum()
         cand = np.r_[U, U - 1e-9, -1e9, 1e9]
         assert val(t) >= max(val(s) for s in cand) - 1e-9
+
+
+def test_corolario_1_8_conjuntos_finitos():
+    """Riesgo bajo el GP con reparto uniforme en 5 puntos: por debajo de la cota D sigma^2/(2n') por pareja, y de orden 1/n."""
+    x = np.linspace(0, 1, 5); K = np.exp(-np.abs(x[:, None] - x[None]) / 0.4); f = rng.standard_normal((400000, 5)) @ np.linalg.cholesky(K).T
+    v = K.diagonal()[:, None] + K.diagonal()[None] - 2 * K; D = 1 / np.sqrt(2 * np.pi * v[~np.eye(5, dtype=bool)]); R = []
+    for k in (20, 80, 320):
+        j = (f + rng.standard_normal(f.shape) / np.sqrt(k)).argmax(1); R.append((f.max(1) - f[np.arange(len(f)), j]).mean())
+        assert R[-1] <= (D / (2 * k)).sum()
+    assert 3.2 < R[0] / R[1] < 4.8 and 3.2 < R[1] / R[2] < 4.8

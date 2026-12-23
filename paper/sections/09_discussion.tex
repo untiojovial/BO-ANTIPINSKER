@@ -1,0 +1,25 @@
+\section{Discussion}\label{sec:disc}
+
+\paragraph{What the results mean for practice.} The mean and covariance, even if exact, do not determine how well a sequential decision can be made. In the worst case the loss is of order $n^{-1/2}$ instead of $n^{-1}$, and no kernel, warping or acquisition function removes it, because the missing information is the shape of the prior near ties. This is a statement about what \emph{can} happen within a class. It does not say that GP-based optimization performs badly on typical problems, and our own real-data experiment found no loss that could be recovered. The practical recommendations that survive the experiments are modest:
+\begin{itemize}
+\item exploration matters first: the acquisition function changed regret far more than calibration;
+\item a declared failure rate obtained from a Gaussian tail should be read as conditional on the shape of the law. If only two moments are trusted, the valid margin is the much larger one of Theorem~\ref{thm:safety}(c); in our grasping model a record of a thousand past errors was a cheaper remedy;
+\item when an archive is collected in order to learn a prior, each task should be read about $\sigma^2s^*$ times, not once;
+\item calibrating the decision threshold on an archive is safe for large $T$, but worthwhile only if the population is locally biased and $T$ is in the thousands.
+\end{itemize}
+
+\paragraph{Limitations.}
+\begin{enumerate}
+\item The least favourable law depends on $n$ (Remark~\ref{rem:fixed}).
+\item Exact constants for simple regret are available for two designs of equal variance. For finite $\X$ we have orders (Corollary~\ref{cor:finite}). For infinite $\X$ we have only the lower bound, and no proof that the Gaussian prior does better.
+\item Smooth one-parameter families are exempt (Proposition~\ref{prop:kink}). A characterisation beyond them is missing.
+\item Theorem~\ref{thm:phase} assumes regularly varying mass at the tie without slowly varying factors.
+\item The synthetic populations were built to exhibit the effect. The grasping model is analytic and planar, not a robot.
+\item One repository of hyperparameter tables was examined. Other populations may differ in either direction.
+\end{enumerate}
+
+\paragraph{Open problems.} (i) The optimal rate of excess risk with an archive for nonparametric classes of local laws, and whether the exponent $\bar\alpha-\alpha_{\min}/2$ in Theorem~\ref{thm:eb}(c) can be improved. (ii) The exact constant in Theorem~\ref{thm:anti} for general $\X$. (iii) The behaviour of $R_n^*(G)$ for simple regret on infinite $\X$. (iv) A formal proof for general $m$, which would need canonical representations of moment spaces in Mathlib. (v) Whether archives with many repetitions exist in which local exponents can be measured.
+
+\paragraph{Reproducibility.} The repository contains the proofs, the Lean development, the certificates, the sealed protocol, all experiment outputs and the scripts that generate every number, table and figure in this article. \file{paper/check\_numbers.py} regenerates them and fails if any differs or if a decimal number is typed by hand in the text.
+
+\paragraph{Acknowledgements and declarations.} [To be completed by the authors: funding, conflicts of interest, and the declaration on the use of AI assistance required by the journal.]

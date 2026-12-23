@@ -1,0 +1,21 @@
+% generado por make_numbers.py
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{l>{\raggedright}p{0.42\linewidth}l>{\raggedright\arraybackslash}p{0.30\linewidth}}
+\toprule
+& Hypothesis fixed in the protocol & Outcome & Measured\\
+\midrule
+H1 & No policy falls below the bound of Theorem~\ref{thm:anti} under M & supported & smallest regret/bound 1.46 in 120 cases\\
+H2 & Margin game: \sing\ with $T=10^4$ beats the GP rule on biased laws & supported & ratio 1.21--1.65 against 6.31 at $n=10^4$\\
+H3a & Eight points: gain on biased laws, GP-MCMC, $T=6400$ & supported & regret lower by 11.2\% (95\% CI 8.7--13.6\%)\\
+H3b & Eight points: no loss above 5\% on balanced laws & supported & upper limit of the CI 0.6\%\\
+H4 & Certified margins never exceed $\delta$; Gaussian margin fails exactly $c^*$ & supported & 44 combinations\\
+H5 & Stick--slip breaks a Gaussian $1\%$ margin & supported & true rate 3.0\%\\
+H6 & Real tuning: \sing\ beats the GP rule & \textbf{not supported} & difference $-0.07$, 95\% CI $[-0.46,\ 0.31]$ ($\times10^{-3}$)\\
+H7 & Real tuning: effects with $|y|\le0.01$ are asymmetric & \textbf{not supported} & 230 against 209; log-ratio CI $[-0.10,\ 0.28]$\\
+H8 & Budget at $s^*$ within a factor 1.5 of the best & supported & worst factor 1.04\\
+\bottomrule
+\end{tabular}
+\caption{Hypotheses and outcomes of the sealed protocol.}
+\label{tab:hyp}
+\end{table}

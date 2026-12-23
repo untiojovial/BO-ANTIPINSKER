@@ -1,0 +1,24 @@
+% generado por make_numbers.py
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{3}{c}{improvement over the incumbent} & \multicolumn{2}{c}{\sing\ minus GP rule} & small effects\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Model family & GP rule & \sing & best $\tau$ & mean & 95\% CI & $N_+/N_-$\\
+\midrule
+CatBoost & 38.5 & 38.3 & 39.5 & $-0.20$ & $[-1.26,\ 0.86]$ & 49/38\\
+ExtraTrees & 69.3 & 69.3 & 70.3 & $-0.03$ & $[-0.66,\ 0.59]$ & 21/18\\
+KNeighbors & 114.4 & 114.4 & 115.8 & $+0.01$ & $[-0.40,\ 0.42]$ & 9/9\\
+LightGBM & 38.6 & 38.6 & 42.7 & $-0.01$ & $[-0.62,\ 0.60]$ & 36/25\\
+LinearModel & 39.8 & 39.8 & 43.6 & $-0.00$ & $[-0.03,\ 0.03]$ & 39/41\\
+NeuralNetTorch & 45.5 & 45.1 & 48.0 & $-0.39$ & $[-3.03,\ 2.26]$ & 19/28\\
+RandomForest & 64.5 & 64.5 & 65.7 & $+0.07$ & $[-1.30,\ 1.43]$ & 18/24\\
+XGBoost & 39.2 & 39.1 & 40.4 & $-0.04$ & $[-0.34,\ 0.26]$ & 39/26\\
+\midrule
+mean / total & 56.2 & 56.1 & 58.3 & $-0.07$ & $[-0.46,\ 0.31]$ & 230/209\\
+\bottomrule
+\end{tabular}
+\caption{TabRepo: relative improvement ($\times10^{-3}$) on two unseen folds, 20 random splits. ``Best $\tau$'' is chosen on the evaluation tasks themselves, so it is optimistic. $N_\pm$ counts effects with $0<\pm y\le0.01$.}
+\label{tab:hpo}
+\end{table}

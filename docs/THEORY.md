@@ -111,6 +111,14 @@ El polinomio $p$ de (CMS)(i) en $z_0$ cumple $p\ge1-\eta(\rho)$ en $|z-z_0|\le\r
 
 Cubre Matérn y RBF en compactos de $\mathbb R^d$ y sus versiones *warped* por homeomorfismos: el soporte de $G$ es la clausura del RKHS (trasladada por $\mu$) y esos kernels son universales `[CONOCIDO]`.
 
+### Corolario 1.8 (conjuntos finitos). `[DEM]`
+
+> Si $\mathcal X$ es finito con $N\ge2$ puntos y $K$ es definida positiva, existen $c,C>0$ con $R_n^*(G)\le C/n$ y $\sup_PR_n^*(P)\ge c/\sqrt n$ para el arrepentimiento simple y $n$ grande. La brecha es al menos de orden $\sqrt n$.
+
+*Prueba.* La cota inferior es 1.7: una gaussiana no degenerada en $\mathbb R^N$ tiene soporte total. Para la superior, se lee cada punto $n'=\lfloor n/N\rfloor$ veces y se elige la mayor media. Con $\Delta=f(x)-f(x')$, $R_n(G)\le\sum_{x\ne x'}\mathbb E[\Delta_+\Phi(-\sqrt{n'/2}\,\Delta_+/\sigma)]$. Cada $\Delta$ tiene densidad acotada por algún $D$, y cada sumando es $\le D\int_0^\infty t\,\Phi(-\sqrt{n'/2}\,t/\sigma)dt=D\sigma^2/(2n')$. $\square$
+
+**Límite.** En $\mathcal X$ infinito solo está la cota inferior. La tasa bajo $G$ no se conoce aquí, y con kernels rugosos podría no ser más rápida que $n^{-1/2}$: entonces 1.7 no mostraría ninguna brecha.
+
 **Observación (*warping*).** Si $\varphi:\mathcal X\to\mathcal X_0$ es homeomorfismo y $K_\varphi(x,x')=K_0(\varphi(x),\varphi(x'))$, la aplicación $f\mapsto f\circ\varphi$ es una biyección entre $\mathcal M_{2m}(\mu,K_0)$ y $\mathcal M_{2m}(\mu\circ\varphi,K_\varphi)$ que transporta políticas y pérdidas. Todas las cantidades coinciden.
 
 ---

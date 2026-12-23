@@ -1,0 +1,121 @@
+\section{The anti-Pinsker theorem}\label{sec:anti}
+
+\subsection{Three lemmas}
+
+The first lemma places an arbitrary moment-matching law inside a Gaussian process. The law may depend on the rest of the function.
+
+\begin{lemma}[Fibres]\label{lem:fibre}
+Suppose that under $G$, $f=w+Ze$ with $e\in C(\X)$ fixed and $Z\sim N(0,1)$ independent of $w$. If $\kappa(w,\cdot)$ is a measurable kernel with values in $\Mtm$, then the law of $w+Z'e$ with $Z'\mid w\sim\kappa(w,\cdot)$ belongs to $\MmK$.
+\end{lemma}
+\begin{proof}
+For $r\le2m$, $\prod_{i\le r}(w(x_i)+Z'e(x_i))=\sum_S\prod_{i\notin S}w(x_i)\prod_{i\in S}e(x_i)\,(Z')^{|S|}$, the sum over subsets $S$ of $\{1,\dots,r\}$. Conditionally on $w$, $\E[(Z')^{|S|}\mid w]$ is the Gaussian moment of order $|S|\le2m$, which does not depend on $w$. All terms are integrable since $w$ is Gaussian and even moments of order at most $2m$ dominate the others.
+\end{proof}
+
+Such a decomposition exists for every continuous linear functional $\ell$ with $s^2=\Var_G\ell(f)>0$: take $Z=(\ell(f)-\E\ell(f))/s$, $e(x)=\Cov_G(f(x),Z)$ and $w=f-Ze$. Being jointly Gaussian and uncorrelated, $w$ and $Z$ are independent. \emph{Nothing else about $K$ is used}: neither stationarity, nor smoothness, nor rank.
+
+\begin{lemma}[Reduction of adaptive designs]\label{lem:blackwell}
+Fix $w$. The whole trajectory of an adaptive randomized policy under $f=w+ze$ is a randomized function, with a mechanism \emph{not depending on $z$}, of $n$ i.i.d.\ variables $N(z\|e\|_\infty,\sigma^2)$. In particular, for every event $A$ of the trajectory and $z<z'$,
+\[
+\Pr\nolimits_{z'}(A)\le\Phi\big(\Phi^{-1}(\Pr\nolimits_z(A))+\sqrt n\,(z'-z)\|e\|_\infty/\sigma\big).
+\]
+\end{lemma}
+\begin{proof}
+Let $\rho_t=e(x_t)/\|e\|_\infty\in[-1,1]$, a function of the past, and let $Y_t\sim N(z\|e\|_\infty,\sigma^2)$ be i.i.d. Define $y_t=w(x_t)+\rho_tY_t+\sqrt{1-\rho_t^2}\,\sigma\eps_t'$ with fresh $\eps'_t\sim N(0,1)$. Given the past, $y_t\sim N(w(x_t)+ze(x_t),\sigma^2)$, which is the correct law, so by induction the trajectory has the correct joint law for every $z$. The inequality is the Neyman--Pearson lemma for the sufficient statistic $\bar Y$.
+\end{proof}
+
+This is a comparison of experiments in the sense of \citet{blackwell1953}: along a fibre, no adaptive design is more informative than reading $n$ times where $|e|$ is largest.
+
+\begin{lemma}[Second difference]\label{lem:second}
+Let $M_w(z)=\sup_du(d,w+ze)$ and $r_z(d)=M_w(z)-u(d,w+ze)$. Then $M_w$ is convex and, for every $d$ and $\eps>0$,
+\[
+r_{z+\eps}(d)+r_{z-\eps}(d)\ \ge\ M_w(z+\eps)+M_w(z-\eps)-2M_w(z)\ \ge\ J_w(z)\,\eps,\qquad J_w(z)=M_w'(z^+)-M_w'(z^-).
+\]
+\end{lemma}
+\begin{proof}
+$M_w$ is a supremum of affine functions of $z$. Since $u$ is affine in $f$, $u(d,w+(z+\eps)e)+u(d,w+(z-\eps)e)=2u(d,w+ze)\le2M_w(z)$, which gives the first inequality. The second is convexity: $M_w(z\pm\eps)\ge M_w(z)\pm\eps M_w'(z^\pm)$.
+\end{proof}
+
+$J_w(z)>0$ means that two optimal decisions with different slopes coexist at $z$, so that the optimum \emph{jumps} there.
+
+\subsection{Lower bound for every kernel and policy}
+
+\begin{theorem}[Universal lower bound]\label{thm:anti}
+For all $n,m\ge1$ and $t>0$, put $\eps=t\sigma/(\sqrt n\|e\|_\infty)$. For every measurable choice $z^*(w)$,
+\begin{equation}\label{eq:anti}
+\sup_{P\in\MmK}R_n^*(P)\ \ge\ \frac{\sigma}{\sqrt n\,\|e\|_\infty}\;t\,\Phi(-t)\;\E_w\Big[J_w(z^*)\,\min\{\lambda_m(z^*+\eps),\lambda_m(z^*-\eps)\}\Big].
+\end{equation}
+\end{theorem}
+\begin{proof}
+Suppose first that $h_m(z^*\pm\eps)\ne0$ almost surely. Let $\kappa(w,\cdot)=\frac12\can_{z^*+\eps}+\frac12\can_{z^*-\eps}$, which lies in $\Mtm$ by convexity. By Lemma~\ref{lem:fibre} the resulting law is in $\MmK$. Reveal $w$ to the policy, which can only help it. Given $w$, each point $z^*\pm\eps$ has mass at least $\frac12\lambda$, with $\lambda$ the minimum in \eqref{eq:anti}, and losses at the other atoms are nonnegative. If $Q_\pm$ are the laws of $d$ under $z^*\pm\eps$, Lemma~\ref{lem:second} gives
+\[
+\int r_+\,dQ_++\int r_-\,dQ_-\ \ge\int(r_++r_-)\,d(Q_+\wedge Q_-)\ \ge J_w(z^*)\,\eps\,\big(1-\TV(Q_+,Q_-)\big),
+\]
+and Lemma~\ref{lem:blackwell} gives $\TV(Q_+,Q_-)\le2\Phi(t)-1$, so that $1-\TV\ge2\Phi(-t)$. Multiply by $\frac12\lambda$ and integrate over $w$. The case in which $h_m$ vanishes at $z^*\pm\eps$ follows by shifting the centre slightly and applying Fatou's lemma; see Appendix~\ref{app:degenerate}.
+\end{proof}
+
+The bound is nonasymptotic, holds for adaptive randomized policies and is free of unspecified constants. The choice $t=t_*=\tstar\ldots$ maximises $t\Phi(-t)$ and gives $c_*$.
+
+\begin{corollary}[Exact constants]\label{cor:exact}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Deployment.} Let $s^2=K(x_0,x_0)=\max_xK(x,x)$ and $z_0=(\tau-\mu(x_0))/s$. Then
+\[
+\lim_{n\to\infty}\sqrt n\sup_PR_n^*(P)=\lim_{n\to\infty}\sqrt n\,\inf_\pi\sup_PR_n(P,\pi)=c_*\,\sigma\,\lambda_m(z_0),
+\]
+with suprema over $\MmK$. The rule ``always read $x_0$ and deploy if $\bar y>\tau$'' attains the minimax value and uses neither $\mu$, $K$ nor $m$.
+\item \emph{Simple regret with two designs.} If $\X=\{x_1,x_2\}$ and $K(x_1,x_1)=K(x_2,x_2)$, the same holds with constant $2c_*\sigma\lambda_m(z_0)$, where $z_0=-(\mu(x_1)-\mu(x_2))/s$ and $s^2=\Var_G(f(x_1)-f(x_2))$. It is attained by equal allocation.
+\item \emph{The Gaussian prior is not least favourable.} In (a), $R_n^*(G)=\frac{\varphi(z_0)\sigma^2}{2sn}(1+o(1))$, hence
+\[
+\frac{\sup_PR_n^*(P)}{R_n^*(G)}\ \sim\ 2c_*\,\frac{\lambda_m(z_0)}{\varphi(z_0)}\cdot\frac{s\sqrt n}{\sigma}\ \longrightarrow\ \infty .
+\]
+\item \emph{How many moments would be needed.} In (a), let $\nu=ns^2/\sigma^2$. For $|z_0|\le Z$ there are $0<c<C$ depending only on $Z$ such that, for all $m\ge1$ and $\nu\ge1$,
+\[
+c\,\nu^{-1/2}\big(\nu^{-1/2}+m^{-1/2}\big)\ \le\ \sup_PR_n^*(P)/s\ \le\ C\,\nu^{-1/2}\big(\nu^{-1/2}+m^{-1/2}\big).
+\]
+\end{enumerate}
+\end{corollary}
+
+The proof is in Appendix~\ref{app:exact}. The upper bound in (a) combines the worst case of $v\Phi(-v)$ with the maximal mass that a law in $\Mtm$ can place near $z_0$. Part (d) measures the value of moment information: $2m$ moments reduce the worst risk by a factor of order $m^{-1/2}$ only, and the Gaussian rate $1/n$ is recovered when $m$ is of order $ns^2/\sigma^2$.
+
+\begin{remark}[Fixed priors]\label{rem:fixed}
+The law in the proof depends on $n$. For a fixed $P$, $\sqrt n\,R_n^*(P)\to0$ in (a), by dominated convergence and because an atom exactly at the tie costs nothing. The class still contains fixed laws with $R_n^*(P)\asymp n^{-(1+\alpha)/2}$ for every $\alpha>0$ (Proposition~\ref{prop:realize}), so no exponent larger than $\frac12$ holds for all of them.
+\end{remark}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/worst.pdf}
+\caption{Deployment at $z_0=0$ with $s=\sigma=1$. Left: largest Bayes risk over $\Mtm$, computed by linear programming, against the Bayes risk of the Gaussian prior. Right: the same worst risk multiplied by $\sqrt n/c_*$, compared with $\lambda_m(0)$. For $2m=2,6,10$ the supremum is not attained and a finite grid falls slightly short.}
+\label{fig:worst}
+\end{figure}
+
+\subsection{When is the kink present?}
+
+\begin{proposition}[No kink, faster rate]\label{prop:kink}
+Let $w$ be deterministic, and suppose that an optimal decision exists for every $z$ and that the slopes of $z\mapsto u(d,w+ze)$ are bounded. If $M_w$ has no kink, the policy that always reads where $|e|$ is maximal, estimates $z$ by the mean and acts as if the estimate were exact satisfies $\sup R_n=o(n^{-1/2})$, the supremum being over \emph{all} laws of $z$. If $M_w'$ is Lipschitz with constant $L$, then $R_n\le L\sigma^2/(2n\|e\|_\infty^2)$.
+\end{proposition}
+
+\begin{proposition}[Full support implies kinks]\label{prop:universal}
+If the support of $G$ is all of $C(\X)$ and $\X$ has at least two points, there are $c(m,\mu,K)>0$ and $n_0$ with $\sup_{P\in\MmK}R_n^*(P)\ge c\,\sigma\,n^{-1/2}$ for the simple regret and $n\ge n_0$.
+\end{proposition}
+
+\begin{corollary}[Finite design sets]\label{cor:finite}
+If $\X$ is finite with $N\ge2$ points and $K$ is positive definite, there are constants $c,C>0$ with
+\[
+R_n^*(G)\le\frac Cn\qquad\text{and}\qquad\sup_{P\in\MmK}R_n^*(P)\ge\frac{c}{\sqrt n}
+\]
+for the simple regret and all large $n$. The gap between the Gaussian prior and the worst prior with the same moments is therefore at least of order $\sqrt n$.
+\end{corollary}
+
+Proofs are in Appendix~\ref{app:kink}. On infinite $\X$ we have the lower bound but not the rate under $G$. For rough kernels that rate may be no faster than $n^{-1/2}$, and Proposition~\ref{prop:universal} would then show no gap. Proposition~\ref{prop:universal} covers Mat\'ern and squared-exponential kernels on compact subsets of $\R^d$, since the support of $G$ is the closure of the RKHS shifted by $\mu$ \citep{vandervaart2008} and these kernels are universal \citep{micchelli2006}. It also covers their warped versions. More directly, if $\psi:\X\to\X_0$ is a homeomorphism and $K_\psi(x,x')=K_0(\psi(x),\psi(x'))$, then $f\mapsto f\circ\psi$ is a bijection between $\cM_{2m}(\mu,K_0)$ and $\cM_{2m}(\mu\circ\psi,K_\psi)$ that carries policies and losses, so \emph{every quantity in this paper is invariant under input warping}. Changing the kernel moves the problem to an equivalent one.
+
+An example without kinks is $f(x)=zx-x^2$ on $[-1,1]$. Here $L=\frac12$ and the bound of Proposition~\ref{prop:kink} is $\sigma^2/(4n)$ for every law of $z$.
+
+\subsection{Finite-sample illustration}
+
+Figure~\ref{fig:regret} and Table~\ref{tab:regret} show the simple regret with eight designs and exact Mat\'ern-$5/2$ mean and covariance. The lower bound holds for every adaptive policy. It is a Monte Carlo evaluation over $w$ of the bound in the proof of Theorem~\ref{thm:anti}, with the exact losses at the two atoms in place of $J_w\eps$. At $n=1600$ the bound for the class exceeds the regret of the best GP policy under the GP prior by a factor between \regretGapMin\ and \regretGapMax, and GP policies are within a factor \regretNear\ of the bound. They are therefore close to the best that is possible without knowing the prior.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/regret.pdf}
+\caption{Simple regret with eight designs, exact mean and kernel, $\sigma=0.5$. ``Matched-moment law'' is the least favourable construction of Theorem~\ref{thm:anti} with $2m=4$.}
+\label{fig:regret}
+\end{figure}
+
+\input{tables/regret}

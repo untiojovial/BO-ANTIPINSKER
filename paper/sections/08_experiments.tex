@@ -1,0 +1,72 @@
+\section{Experiments}\label{sec:exp}
+
+The protocol, seeds, hypotheses, success criteria and analysis code were fixed and hashed before the final runs. What was seen before sealing, and the three corrections made afterwards, are listed in Appendix~\ref{app:protocol}. Table~\ref{tab:hyp} gives the outcomes. H1, H4 and H5 follow from the theorems or from the way the laws were built, and serve as checks of theory and code. The informative tests are H2, H3, H6, H7 and H8.
+
+\input{tables/hyp}
+
+\subsection{Synthetic populations}\label{sec:syn}
+
+\paragraph{Margin game.} Pairs P and S with four matched moments have known oracle risks. Table~\ref{tab:margin} shows the risk of \sing\ relative to the oracle as the archive grows. At $n=10^4$ the sign rule pays a factor \mgGP\ on biased laws. With $10^4$ past tasks \sing\ pays between \mgFourMin\ and \mgFourMax, and with $10^5$ at most \mgFiveMax. With $100$ tasks there is no gain, and on balanced laws there is a loss of up to a factor \mgHundMax. The archive needed is large, in line with Theorem~\ref{thm:eb}(c).
+
+\input{tables/margin}
+
+\paragraph{Bayesian optimization on eight designs.} Functions are drawn as $f=w+sZe$ with a Mat\'ern-$5/2$ kernel, stationary or warped, and all policies receive the \emph{exact} mean, kernel and noise. The populations differ only in the law of $Z$ given $w$: Gaussian; balanced or biased near the tie, with $2$, $4$ or $6$ matched moments; and the least favourable law. The policies are GP-EI, GP-UCB, GP-KG, GP-MCMC (exact sampling proportional to EI), expected improvement under a Student-$t$ process with $5$ degrees of freedom, and Unscented BO. Methods that learn a non-stationary kernel, such as funnelled BO, are not separate rows. Their aim is to approximate the correct kernel, which is supplied here to every policy.
+
+Three findings follow from Tables~\ref{tab:bo} and~\ref{tab:ranking}.
+\begin{enumerate}
+\item On biased populations with $T=6400$, \sing\ lowers the regret of GP-MCMC by \boGain\ (95\% CI \boGainCI). The best threshold in hindsight would lower it by about \boOracle. Similar gains appear for GP-UCB, smaller ones for GP-KG.
+\item With $T=400$ it does not help GP-MCMC, and on balanced populations it \emph{raises} regret by \boHarm, a small but statistically clear loss.
+\item For the two EI rules the effect is negligible. Their regret is dominated by insufficient exploration, not by the final threshold. Under the GP prior the choice between GP-EI and GP-UCB changes the regret by a factor of about \ranFactor, far more than any calibration. For GP-MCMC the final choice between the two groups of designs accounts for \boShare\ of the regret on biased laws.
+\end{enumerate}
+
+Unscented BO is evaluated on its own objective, the payoff averaged over the input noise, with noisy execution. It is comparable to the other EI rules, and we draw no ranking from it.
+
+Under the least favourable population all policies lose, whatever their acquisition function: the smallest regret in \hOneCases\ combinations is \hOneMin\ times the bound of Theorem~\ref{thm:anti}.
+
+\input{tables/bo}
+\input{tables/ranking}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/ebbo.pdf}
+\caption{Learned thresholds. Left: margin game with $n=10^4$; bars are two standard errors and the dashed line is the sign rule on the biased laws. Right: change in simple regret when \sing\ is added to three base policies, with $95\%$ intervals.}
+\label{fig:ebbo}
+\end{figure}
+
+\paragraph{Tasks or repetitions.} For pair O we computed by simulation the smallest $T$ at which the likelihood ratio test errs with probability at most $5\%$, for $k/\sigma^2\in\{1,2,\dots,128\}$. The budget at the grid point closest to the theoretical $s^*$ is within a factor \kWorst\ of the best on the grid, while $k=\sigma^2$ costs \kOneMin\ times more for $2m=4$ and at least \kOneMax\ times more for $2m=6$, where the simulation reached its limit of tasks before the target error (Figure~\ref{fig:history}).
+
+\subsection{Planar grasping with execution error}\label{sec:grasp}
+
+A gripper closes on an ellipse with a flat cut. The grasp fails if the contact angle leaves the friction cone or the contact is lost beyond the cut, and the payoff grows towards the cut, so good grasps lie near a one-sided failure. The executed position is $x+s\xi$ with $s=0.25$\,cm. We compare: the margin given by a Gaussian quantile of $\xi$, as in a posterior reading of safe optimization; Unscented BO, which maximises the average payoff over sigma points and declares no failure rate; margins certified with two, four and six moments (Theorem~\ref{thm:safety}(c)); and a margin learned from $T$ past execution errors with a Clopper--Pearson bound \citep{clopper1934} at level $95\%$. The model is analytic and failure rates are computed by quadrature on $200$ random objects.
+
+\input{tables/grasp}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.92\linewidth]{figures/grasp.pdf}
+\caption{True failure rate of grasps for a target of $1\%$, under five laws of the execution error. All have mean zero and variance one in units of $s$. The certified two-moment margin does not fail under any of them.}
+\label{fig:grasp}
+\end{figure}
+
+Table~\ref{tab:grasp} and Figure~\ref{fig:grasp} support four statements.
+\begin{enumerate}
+\item Under a stick--slip error, a mechanically plausible law that shares only two moments with the Gaussian, the Gaussian $1\%$ margin fails \ssFail\ of the time. This is the slip probability assigned to the law: every slip clears the margin. At a target of $5\%$ the same law stays below the target.
+\item Under the least favourable laws the failure rate is exactly $c^*(2m,\delta)$, up to \hfTwoOne. Under \emph{generic} members of the class it is at most \genMax. Large hidden failures need a law shaped against the margin.
+\item Margins certified with $2m$ moments never exceed the target when those moments are correct. The four- and six-moment margins do fail under stick--slip, because that law does not share the fourth moment. The two-moment margin is valid but expensive: it abstains on \cerAbs\ of the objects, and its utility is \cerUtil\ against \gaUtil.
+\item With $1000$ recorded errors, the learned margin fails \ssEB\ of the time under stick--slip at a moderate cost, and it exceeds the target in \ssEBv\ of the archives. With $100$ errors it cannot certify $1\%$ and abstains.
+\end{enumerate}
+Unscented BO fails \uboGa\ of the time under Gaussian errors and up to \uboWorst\ in its worst case. As it does not target a failure rate, this describes the criterion and is not a violation of any claim made for it.
+
+\subsection{Real hyperparameter tuning}\label{sec:hpo}
+
+We used the TabRepo tables \citep{salinas2023} as distributed with Syne Tune \citep{synetune2022}: validation errors of $50$ or $200$ configurations of eight model families on up to $241$ data sets and three folds. A task is a data set. The \emph{incumbent} is the configuration with the best mean rank on the archive. The \emph{challenger} is recommended by a GP, with mean and covariance estimated from the archive, after ten EI evaluations on fold one. The payoff is the relative reduction in error when switching from the incumbent to the challenger, measured on folds two and three. The GP rule switches when the posterior mean gain is positive; \sing\ learns the threshold on the archive with cross-fitting. We used $20$ random splits, with two thirds of the data sets as archive, and the corrected resampled $t$ interval of \citet{nadeau2003} on the average over families.
+
+\input{tables/hpo}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/hpo.pdf}
+\caption{TabRepo. Left: improvement of \sing\ over the GP rule. Right: log-ratio of positive to negative small effects, with intervals from resampling data sets. Neither interval in the top row excludes zero.}
+\label{fig:hpo}
+\end{figure}
+
+\paragraph{The learned threshold does not help here.} The GP rule improves on the incumbent by \hpoGP\ ($\times10^{-3}$). \sing\ changes this by \hpoDiff, with interval \hpoCI, so gains above \hpoUp\ of the total are excluded. There was little to gain: the threshold chosen in hindsight on the evaluation tasks adds only \hpoOr. In \hpoGate\ of the split--family pairs the gate kept $\tau=0$. A conservative rule that switches only above one posterior standard error does worse, by \hpoSE\ with interval \hpoSECI.
+
+\paragraph{Small effects are not conclusively asymmetric.} Among effects with $|y|\le0.01$ there are \asPA\ positive and \asMA\ negative ones; the interval for the log-ratio is \asCIA. At the wider windows $0.02$ and $0.05$ the counts are \asPB/\asMB\ and \asPC/\asMC, with intervals \asCIB\ and \asCIC. These windows were computed by the sealed analysis but were not the criterion of H7, so we treat them as exploratory. An asymmetry that fades as the window shrinks is what a smooth density with nonzero slope produces, which is the regime of price one (Corollary~\ref{cor:kato}). In \asZero\ of \asTot\ cases the effect is exactly zero, because the challenger is the incumbent or has the same error. With three folds, the local exponents of Theorem~\ref{thm:phase} cannot be estimated, and we make no claim about them.

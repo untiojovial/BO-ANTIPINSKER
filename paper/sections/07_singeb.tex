@@ -1,0 +1,27 @@
+\section{What can be done}\label{sec:singeb}
+
+Corollary~\ref{cor:exact} says that, without history, nothing improves the worst case: the sign rule is minimax for every $m$ at once. With an archive, the relevant feature of the prior is its asymmetry near the tie, and Theorem~\ref{thm:phase} says that its effect on the optimal decision is a shift of the threshold. It is therefore enough to learn one number.
+
+\paragraph{The rule.} A base policy (any acquisition, any kernel) produces in each task two candidates $\hat x_+,\hat x_-$ and a statistic $U$; the final decision is $\hat x_+$ if $U>\tau$. GP rules take $\tau=0$ with $U$ the standardised posterior difference. From past tasks $i\le T$ we keep $U_i$ and an independent unbiased measurement $y_i'$ of $f_i(\hat x_+)-f_i(\hat x_-)$. \sing\ maximises over $|\tau|\le L$ the empirical payoff
+\[
+\hat U(\tau)=\frac1T\sum_{i\le T}y_i'\,\1\{U_i>\tau\},
+\]
+and keeps $\tau=0$ unless the empirical gain exceeds $g$ standard errors, that is, $\frac gT(\sum_iy_i'^2\1\{U_i\in I\})^{1/2}$ with $I$ the interval between $0$ and the maximiser.
+
+\begin{theorem}[Oracle inequality for any base policy]\label{thm:eb}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Without history} the sign rule is asymptotically minimax over $\MmK$ in absolute risk, for all $m$ simultaneously, in the settings of Corollary~\ref{cor:exact}(a),(b).
+\item \emph{With history}, if the past tasks are i.i.d.\ from the same population as the new one, for all $L\in(0,\infty]$ and $g\ge0$,
+\[
+\E\,R(\hat\tau)\ \le\ \min_{|\tau|\le L}R(\tau)+(8+g)\sqrt{\frac{v_L}T},\qquad v_L=\E\big[y'^2\,\1\{|U|\le L\}\big],
+\]
+where $R(\tau)$ is the expected regret with threshold $\tau$. Nothing is assumed about the prior, the kernel or the base policy.
+\item \emph{Margin game.} Let $P$ be as in Theorem~\ref{thm:phase}, with exponents $\alpha_{\min}\le\bar\alpha$, and let each past task have $2n$ readings, $n$ for $U_i$ and $n$ for $y_i'$. With $L=\sqrt{2\kappa\log n}$ and $\kappa>|d(P)|$ there is a constant $c$ such that $T\ge n^{\bar\alpha-\alpha_{\min}/2}(\log n)^c$ implies $\E R_P(\hat\tau)/R_n^*(P)\to1$.
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:eb}. The rule belongs to the empirical Bayes tradition for two-action problems \citep{johns1972}, and empirical minimisation over thresholds is standard. The specific point is the localised variance $v_L$. Without it the bound involves $\E y'^2$, which is dominated by easy tasks far from the tie, and would require $T\gg n^{1+\bar\alpha}$. The gate $g$ limits the loss when the population is balanced and there is nothing to gain. In all experiments $g=1.5$ and $L=\sqrt{6\log n}$, fixed in the protocol.
+
+\begin{remark}[What the guarantee costs]
+Validation needs about as many readings per past task as the task itself. With a single validation reading, $v_L$ is of order one and the rule showed no gain in pilot runs even with $10^5$ tasks. Distinguishing two \emph{known} populations is much cheaper, of order $\log n/C(s)$ tasks. Whether the exponent in (c) is optimal when the population is unknown is open.
+\end{remark}

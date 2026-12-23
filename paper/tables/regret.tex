@@ -1,0 +1,23 @@
+% generado por make_numbers.py
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{llrrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{$2m=2$} & \multicolumn{2}{c}{$2m=4$} & \multicolumn{2}{c}{$2m=6$}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Kernel & $n$ & GP prior & bound & best GP policy & bound & best GP policy & bound & best GP policy\\
+\midrule
+stationary & 25 & 37.5 & 17.9 & 52.5 & 14 & 45.1 & 12.1 & 44.2\\
+ & 100 & 8.85 & 9.28 & 21 & 7.15 & 16 & 6.31 & 14.5\\
+ & 400 & 1.91 & 4.71 & 8.05 & 3.59 & 6.04 & 3.18 & 5.8\\
+ & 1600 & 0.404 & 2.37 & 3.45 & 1.8 & 2.66 & 1.61 & 2.26\\
+\midrule
+warped & 25 & 32 & 16.6 & 49.1 & 12.8 & 40.7 & 11.3 & 40.4\\
+ & 100 & 10.4 & 8.68 & 20.5 & 6.55 & 16.6 & 5.9 & 16.4\\
+ & 400 & 2.44 & 4.45 & 8.55 & 3.34 & 6.96 & 3.01 & 6.37\\
+ & 1600 & 0.761 & 2.24 & 4.8 & 1.67 & 2.77 & 1.51 & 2.61\\
+\bottomrule
+\end{tabular}
+\caption{Simple regret ($\times10^{-3}$) with eight designs. ``GP prior'': best of UCB, KG and GP-MCMC when the prior is the GP. ``Bound'': lower bound for every adaptive policy under the matched-moment law.}
+\label{tab:regret}
+\end{table}

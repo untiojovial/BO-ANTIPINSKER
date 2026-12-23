@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,graphicx,xcolor,enumitem,caption,placeins,microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage[colorlinks,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\captionsetup{font=small,labelfont=bf}
+\setlist{itemsep=2pt,topsep=4pt}
+\emergencystretch=2.5em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\X}{\mathcal X}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Mtm}{\mathcal M_{2m}}
+\newcommand{\MmK}{\mathcal M_{2m}(\mu,K)}
+\newcommand{\Price}{\mathcal P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\can}{\mathrm{can}}
+\newcommand{\rowstretch}{1.2}% interlineado de la tabla de posicionamiento
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sing}{\textsc{sing-eb-bo}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\input{numbers}
+
+\title{\bfseries Matching Moments Does Not Determine Decisions:\\ An Anti-Pinsker Phenomenon in Bayesian Optimization}
+\author{[Author names, affiliations and ORCID to be completed]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_intro}
+\input{sections/02_setting}
+\input{sections/03_antipinsker}
+\input{sections/04_price}
+\input{sections/05_history}
+\input{sections/06_safety}
+\input{sections/07_singeb}
+\input{sections/08_experiments}
+\input{sections/09_discussion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\input{sections/A_proofs}
+\input{sections/B_certified}
+\input{sections/C_lean}
+\input{sections/D_protocol}
+\end{document}

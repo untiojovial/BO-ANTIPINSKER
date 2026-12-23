@@ -1,0 +1,20 @@
+% generado por make_numbers.py
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+& \multicolumn{5}{c}{simple regret} & \multicolumn{2}{c}{robust objective}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-8}
+Population & GP-EI & Student-$t$ EI & GP-KG & GP-MCMC & GP-UCB & GP-MCMC & Unscented BO\\
+\midrule
+GP & 22.8 & 21.8 & 5.9 & 4.3 & 3.6 & 10.6 & 17.7\\
+SA (balanced) & 18.5 & 18.4 & 6.0 & 4.7 & 4.3 & 11.2 & 15.0\\
+SB (biased) & 17.4 & 16.7 & 5.5 & 4.4 & 3.3 & 9.1 & 12.3\\
+PA (biased) & 20.1 & 19.0 & 6.0 & 4.4 & 4.1 & 12.7 & 16.9\\
+PB (biased) & 21.4 & 19.5 & 6.4 & 4.9 & 4.7 & 11.2 & 15.7\\
+M (least favourable) & 33.8 & 33.1 & 25.6 & 24.7 & 23.1 & 27.1 & 59.2\\
+\bottomrule
+\end{tabular}
+\caption{Mean regret ($\times10^{-4}$) of the base policies, averaged over kernels and moment orders. The two right columns use the average payoff over the input noise and are not comparable with the others, nor strictly with each other: Unscented BO reads at perturbed positions and GP-MCMC does not.}
+\label{tab:ranking}
+\end{table}

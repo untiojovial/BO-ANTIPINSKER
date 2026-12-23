@@ -1,0 +1,24 @@
+\section{Formal verification}\label{app:lean}
+
+The directory \file{lean/} contains a Lean~4 \citep{lean4} development over Mathlib \citep{mathlib2020}, pinned to version 4.20.0 of both. It builds without \file{sorry} or \file{native\_decide}, and \nLean\ audited results depend only on the standard axioms \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+
+\paragraph{What is verified.} The main statement is the following, with $2m=6$, a tie at $z^*=0$ and $w$ fixed.
+
+\begin{quote}
+\emph{(\file{anti\_pinsker\_rate}.) Let $u_d(z)=a_d+zb_d$ be payoffs indexed by an arbitrary set, with $\sup_du_d(z)<\infty$ for all $z$, and let $d_1,d_2$ both be optimal at $z=0$. Let $v>0$ be the noise variance, $t>0$ and $n\ge1$ with $t\sqrt{v/n}\le\frac12$. There is a probability measure $P$ on $\R$ with the moments of $N(0,1)$ up to order $6$ such that, for every adaptive design with coefficients in $[-1,1]$, every source of randomisation and every measurable decision rule,
+\[
+\text{Bayes risk}\ \ge\ \tfrac{7}{36}\cdot t\sqrt{\tfrac vn}\,(b_{d_1}-b_{d_2})\cdot2\,N(0,v)\big(-\infty,-t\sqrt v\,\big].
+\]}
+\end{quote}
+
+The law $P$ has atoms at $\pm t\sqrt{v/n}$, $\pm1$, $\pm2$ and $\pm3$. The constant $\frac{7}{18}$ is smaller than the optimal $\lambda_3(0)=\frac23$ because the remaining atoms were fixed at integers. The policy is an actual sequential kernel construction on histories, not an assumption about its output. The development also contains
+\begin{itemize}
+\item Lemma~\ref{lem:fibre} for any number of points, with a law of $z$ that depends on $w$ (\file{fibre\_moment}, \file{joint\_moment});
+\item Lemma~\ref{lem:blackwell} for any $n$ and adaptive randomized design (\file{blackwell}, \file{adaptive\_two\_point});
+\item Lemma~\ref{lem:second} (\file{second\_difference}, \file{kink});
+\item exact moments of pairs O, P and S for $2m=2,4,6$ and their local exponents;
+\item the upper bounds of Theorem~\ref{thm:safety}(a) for $2m=2,4,6$ and thresholds to the left of the roots of $h_m$, and a two-moment witness of its part (b);
+\item convexity of the class, dilution, and invariance under warping.
+\end{itemize}
+
+\paragraph{What is not verified.} Theorem~\ref{thm:anti} for general $m$ and $z^*$, which needs canonical representations not available in Mathlib; the integration over $w$; the exact constants of Corollary~\ref{cor:exact}; Theorem~\ref{thm:phase}; Theorem~\ref{thm:history} except dilution; and Theorem~\ref{thm:eb}. These rest on the proofs in Appendix~\ref{app:proofs}.

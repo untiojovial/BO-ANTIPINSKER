@@ -1,0 +1,27 @@
+% generado por make_numbers.py
+\begin{table}[t]
+\centering\scriptsize\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Pair, exponents $(\alpha_+,\alpha_-)$ & $2m$ & $n=100$ & $n=300$ & $n=1\,000$ & $n=3\,000$ & $n=10\,000$ & sign rule\\
+\midrule
+O: one-sided, opposite & 2 & $10^{5.4}$ & $10^{16.5}$ & $10^{54.7}$ & $10^{163.5}$ & $10^{543.8}$ & $10^{543.8}$\\
+ & 4 & $10^{6.0}$ & $10^{17.1}$ & $10^{55.3}$ & $10^{164.1}$ & $10^{544.4}$ & $10^{544.4}$\\
+ & 6 & 1549.988 & $10^{9.5}$ & $10^{31.1}$ & $10^{92.4}$ & $10^{306.4}$ & $10^{306.4}$\\
+\midrule
+P: $(\frac12,\frac32)$ and mirror & 2 & 1.591 & 2.098 & 2.962 & 4.180 & 6.248 & 6.311\\
+ & 4 & 1.591 & 2.098 & 2.962 & 4.180 & 6.248 & 6.311\\
+ & 6 & 1.591 & 2.098 & 2.962 & 4.180 & 6.248 & 6.311\\
+\midrule
+K: $(2,3)$ and mirror & 2 & 1.595 & 1.998 & 2.686 & 3.622 & 5.144 & 5.196\\
+ & 4 & 1.595 & 1.998 & 2.686 & 3.622 & 5.144 & 5.196\\
+ & 6 & 1.595 & 1.998 & 2.686 & 3.622 & 5.144 & 5.196\\
+\midrule
+S: balanced, biased & 2 & 1.108 & 1.190 & 1.305 & 1.432 & 1.598 & 6.311\\
+ & 4 & 1.108 & 1.190 & 1.305 & 1.432 & 1.598 & 6.311\\
+ & 6 & 1.108 & 1.190 & 1.305 & 1.432 & 1.598 & 6.311\\
+\bottomrule
+\end{tabular}
+\caption{Certified lower bounds on the price $\Price_n(A,B)$ for every adaptive policy. Last column: price of the sign rule (the GP rule) at the largest $n$.}
+\label{tab:pairs}
+\end{table}

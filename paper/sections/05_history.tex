@@ -1,0 +1,33 @@
+\section{Learning the prior from past tasks}\label{sec:history}
+
+Suppose that an archive contains $T$ independent past tasks with margins $\Delta_i\sim P$ and that each was read $k$ times with noise $\sigma$. Let $s=k/\sigma^2$ and let $Q_P^s=P*N(0,1/s)$ be the law of the average of one task.
+
+\begin{theorem}[Barrier, allocation and dilution]\label{thm:history}
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Barrier.} Let $\Price_{n,T}$ be the price \eqref{eq:price} when the policy also sees the archive. Then
+\[
+\Price_{n,T}(A,B)\ \ge\ \big(1-\TV((Q_A^s)^{\otimes T},(Q_B^s)^{\otimes T})\big)\Price_n(A,B)\ \ge\ \Big(1-\sqrt{T\chi_s^2/2}\Big)\Price_n(A,B),
+\]
+where $\chi^2_s$ is the $\chi^2$ divergence between $Q_A^s$ and $Q_B^s$. If $A,B\in\Mtm$, then $\chi^2_s\le e^{s/2}\sum_{j>2m}\Delta_j^2s^j/j!$, with $\Delta_j$ the difference of the moments of order $j$.
+\item \emph{Allocation.} Suppose that the supports of $A\ne B$ are at distance zero. The Chernoff exponent per task is a function $C(s)$ of $s$ alone. Distinguishing $A$ from $B$ with error probability $\epsilon\to0$ requires $Tk=(1+o(1))\,\sigma^2\log(1/\epsilon)\,s/C(s)$ readings. Ignoring integrality, the optimum is
+\[
+k^*=\sigma^2s^*,\qquad s^*\in\arg\max_{s>0}C(s)/s,
+\]
+which exists and is positive and finite. If $A,B\in\Mtm$ and $\Delta_{2m+1}\ne0$, using $k=1$ as $\sigma\to\infty$ costs more by a factor $\sim8(2m+1)!\,\max_s\{C(s)/s\}\,\Delta_{2m+1}^{-2}\,\sigma^{4m}$.
+\item \emph{Dilution inside the class.} Let $C_0\in\Mtm$ satisfy $|\Delta|\ge g>0$ almost surely. Then $A_\eta=\eta A+(1-\eta)C_0$ and $B_\eta$, defined likewise, belong to $\Mtm$, $\chi^2(Q^s_{A_\eta}\|Q^s_{B_\eta})\le\eta\,\chi^2(Q^s_A\|Q^s_B)$, and $|R_{A_\eta}(\tau)-\eta R_A(\tau)|\le\E_{C_0}|\Delta|\,e^{-ng^2/8}$ for $|\tau|\le\sqrt n\,g/2$.
+\end{enumerate}
+\end{theorem}
+
+The proof is in Appendix~\ref{app:history}. The exponent $\sigma^{2(2m+1)}$ of the sample size at one reading per task is that of \citet{bandeira2023}, and the $\chi^2$ bound is Lemma~9 of \citet{wuyang2020}. What is added is the consequence for the decision loss and the allocation rule. Part~(c) shows that an archive in which only a fraction $\eta$ of the tasks is hard needs $1/\eta$ times as many tasks, while the relative price of a hard instance does not change.
+
+\begin{remark}
+$s^*$ is not a function of $m$ alone. For $2m=4$ it is \sOfour\ in pair O and \sSfour\ in pair S (Table~\ref{tab:history}).
+\end{remark}
+
+\input{tables/history}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/history.pdf}
+\caption{Pair O. Left: smallest number of tasks for which the likelihood ratio test errs with probability at most $5\%$ (markers, simulation), against $\log(20)/C(s)$ (lines). The lines ignore the prefactor of the Chernoff bound and are therefore conservative. The arrow marks a lower bound: the simulation stopped at $T=\kCap$ without reaching $5\%$. Right: total number of readings in units of $\sigma^2$. The optimum is flat, and both extremes, one precise reading per task or many, are expensive.}
+\label{fig:history}
+\end{figure}

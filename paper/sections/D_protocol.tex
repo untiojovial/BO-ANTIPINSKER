@@ -1,0 +1,23 @@
+\section{Protocol, deviations and refuted conjectures}\label{app:protocol}
+
+\paragraph{Before sealing.} Pilot runs used a different seed. They led to four choices: validation with as many readings per past task as the task itself; the gate of $1.5$ standard errors; noise $0.1$ in the eight-point suite; and evaluating Unscented BO on its own robust objective. For the real data, only array shapes, task names and hyperparameter names had been inspected; the code was debugged on simulated tables.
+
+\paragraph{After sealing.} Three programming errors were corrected. No hypothesis, criterion or seed changed.
+\begin{enumerate}
+\item \emph{Failed configurations in TabRepo.} Some entries are not finite, which stopped the run for one family. They are now replaced by the largest error of the same task and fold, and all eight families were rerun. The first outputs had not been examined.
+\item \emph{Analysis script.} A label was parsed as an integer and stopped the script before producing results.
+\item \emph{Unscented BO.} Our first implementation compared the improvement at sigma points with the robust incumbent. \citet{nogueira2016} use the ordinary incumbent in the acquisition function and the unscented criterion only for the final recommendation. The error was detected \emph{after} seeing an implausibly poor result for that method, whose robust regret was about \uboOld\ times larger than in the corrected version. The whole suite was rerun with the same seeds and the other policies reproduced their values exactly. The original values are kept in \file{results/e4a\_v1\_ubo.json}. No hypothesis involved this method.
+\end{enumerate}
+
+\paragraph{Conjectures that failed.} The project started from stronger statements, several of which are false. The following record may save others the effort.
+\begin{itemize}
+\item \emph{Any difference in local exponents makes the price diverge.} False: two locally symmetric laws have price tending to one whatever their exponents. The asymmetry within each law decides.
+\item \emph{A bounded continuous density implies price one.} False if the density vanishes at the tie (Corollary~\ref{cor:kato}).
+\item \emph{The price over the class is a power of $\log n$.} False: it is exponential (Proposition~\ref{prop:exp}).
+\item \emph{The effect holds for simple regret in every problem.} False without a kink (Proposition~\ref{prop:kink}).
+\item \emph{A GP policy collapses where a better one would not.} Misleading in absolute risk, where the sign rule is minimax.
+\item \emph{The optimal number of repetitions is $\sigma^2$ times a function of $m$.} False: the constant depends on the pair.
+\item \emph{Hard tasks can be diluted with a point mass at zero.} False within the class, since the variance changes. Dilution with another member of the class works (Theorem~\ref{thm:history}(c)).
+\item \emph{$c^*(2m,\delta)$ is the largest posterior failure probability over the class.} False at a fixed data set, where the supremum can be one.
+\item \emph{A single validation reading per past task suffices.} Consistent in theory, useless in practice (Section~\ref{sec:singeb}).
+\end{itemize}

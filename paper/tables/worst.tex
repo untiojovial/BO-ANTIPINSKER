@@ -1,0 +1,20 @@
+% generado por make_numbers.py
+\begin{table}[t]
+\centering\footnotesize
+\begin{tabular}{rrrrrrrr}
+\toprule
+& & \multicolumn{3}{c}{normalised worst risk, $n=$} & \multicolumn{3}{c}{ratio to Gaussian prior, $n=$}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$2m$ & $\lambda_m(0)$ & $10^2$ & $10^3$ & $10^4$ & $10^2$ & $10^3$ & $10^4$\\
+\midrule
+2 & 1.0000 & 0.9949 & 0.9949 & 0.9949 & 8.5 & 26.8 & 84.8\\
+4 & 0.6667 & 0.6692 & 0.6669 & 0.6667 & 5.7 & 18.0 & 56.8\\
+6 & 0.6667 & 0.6664 & 0.6642 & 0.6639 & 5.7 & 17.9 & 56.6\\
+10 & 0.5333 & 0.5355 & 0.5318 & 0.5315 & 4.6 & 14.3 & 45.3\\
+20 & 0.3694 & 0.3765 & 0.3701 & 0.3695 & 3.2 & 10.0 & 31.5\\
+40 & 0.2703 & 0.2810 & 0.2712 & 0.2702 & 2.4 & 7.3 & 23.0\\
+\bottomrule
+\end{tabular}
+\caption{Largest Bayes risk over $\Mtm$ at $z_0=0$, computed by linear programming, multiplied by $\sqrt n/c_*$, and its ratio to the Bayes risk of the Gaussian prior.}
+\label{tab:worst}
+\end{table}

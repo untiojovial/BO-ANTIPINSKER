@@ -1,0 +1,32 @@
+\section{Setting}\label{sec:setting}
+
+\paragraph{Priors.} $\X$ is a compact metric space and $G=GP(\mu,K)$ is a Gaussian law on $C(\X)$; we assume that it exists, i.e.\ that the process has a continuous version. For $m\ge1$, $\MmK$ is the set of Borel laws $P$ on $C(\X)$ such that
+\[
+\E_P[f(x_1)\cdots f(x_r)]=\E_G[f(x_1)\cdots f(x_r)],\qquad 1\le r\le 2m,\ x_1,\dots,x_r\in\X .
+\]
+$\Mtm$ without arguments is the analogous class of laws on $\R$ with the moments of $N(0,1)$ up to order $2m$. Both classes are convex. An algorithm that estimates means, covariances or any joint moments up to order $2m$ from an unlimited archive, and uses nothing else, cannot distinguish the members of $\MmK$.
+
+\paragraph{Observations and policies.} At round $t\le n$ a policy $\pi$ chooses $x_t\in\X$ as a measurable function of the past and of its own randomisation, and observes $y_t=f(x_t)+\sigma\eps_t$ with $\eps_t$ i.i.d.\ $N(0,1)$. After $n$ rounds it chooses $d\in\cD$.
+
+\paragraph{Loss.} There is a payoff $u(d,f)$, \emph{affine in $f$}, and the loss is $\sup_{d'}u(d',f)-u(d,f)$. This covers
+\begin{itemize}
+\item \emph{deployment}: $\cD=\{0,1\}$ and $u(d,f)=d\,(f(x_0)-\tau)$, i.e.\ whether to adopt the design $x_0$ with required performance $\tau$;
+\item \emph{simple regret}: $\cD=\X$ and $u(d,f)=f(d)$;
+\item \emph{robust objectives}: $u(d,f)=\E_\xi f(d+\xi)$ for a known law of the input noise $\xi$.
+\end{itemize}
+$R_n(P,\pi)$ is the expected loss under $f\sim P$, and $R_n^*(P)=\inf_\pi R_n(P,\pi)$ is the Bayes risk, attained by a policy that knows $P$. The \emph{price} of not knowing which of $A,B$ is the prior is
+\begin{equation}\label{eq:price}
+\Price_n(A,B)=\inf_\pi\max_{P\in\{A,B\}}\frac{R_n(P,\pi)}{R_n^*(P)} .
+\end{equation}
+
+\paragraph{Hermite polynomials and the Christoffel function.} $h_j$ denotes the orthonormal Hermite polynomials in $L^2(\varphi)$, with $\varphi$ and $\Phi$ the standard normal density and distribution function, and $He_j$ the monic ones. $\lambda_m(z)=(\sum_{j=0}^mh_j(z)^2)^{-1}$ is the Christoffel function of the Gaussian measure. We use the following classical facts \citep{krein1977}.
+
+\begin{lemma}[Chebyshev--Markov--Stieltjes]\label{lem:cms}
+\begin{enumerate}[label=(\roman*)]
+\item $P\{z\}\le\lambda_m(z)$ for every $P\in\Mtm$.
+\item If $h_m(z)\ne0$, there is a unique law $\can_z\in\Mtm$ with $m+1$ atoms, one of which is $z$, and $\can_z\{z\}=\lambda_m(z)$. Its atoms are the roots of $He_{m+1}+b\,He_m$ with $b$ determined by $z$.
+\item If $h_m(z)\neq0$, $\sup_{P\in\Mtm}P(-\infty,z]=\Lambda_m(z):=\can_z(-\infty,z]$. For all $z$, $|P(-\infty,z]-\Phi(z)|\le\lambda_m(z)$.
+\end{enumerate}
+\end{lemma}
+
+Part (i) follows from the polynomial $p(x)=\lambda_m(z)^2(\sum_jh_j(z)h_j(x))^2\ge0$, of degree $2m$, with $p(z)=1$ and $\E_Pp=\E_{N(0,1)}p=\lambda_m(z)$. If $h_m(z)=0$ the supremum in (i) is approached but not attained, because one node escapes to infinity. We extend $\Lambda_m$ to such $z$ by the supremum itself.

@@ -8,7 +8,7 @@ Registro de lo que la especificación proponía y no resistió. Cada entrada dic
 | K2 | Toda pareja con $\alpha_A\ne\alpha_B$ hace explotar el cociente | **Falsa** | Decide la asimetría de signo |
 | K3 | Densidad acotada y continua implica precio 1 | **Falsa si la densidad se anula en el empate** | Precio 1 si $p(0)>0$ |
 | K4 | El precio sobre $\mathcal M_{2m}$ es $\asymp(\log n)^\gamma$ | **Se queda muy corta** | Es exponencial; el logaritmo es un régimen particular |
-| K5 | El fenómeno vale para arrepentimiento simple con todo kernel | **Falsa** | Vale si y solo si el argmax puede saltar |
+| K5 | El fenómeno vale para arrepentimiento simple con todo kernel | **Falsa** | Basta con que el argmax pueda saltar; en familias de un parámetro además es necesario |
 | K6 | El precio podría desaparecer al subir $2m$ | **Falsa** | El cociente no cambia; el riesgo absoluto baja como $m^{-1/2}$ |
 | K7 | El GP colapsa y una política mejor no lo haría | **Engañosa** | En riesgo absoluto la regla del GP es asintóticamente minimax |
 | K8 | $k^*=\sigma^2\psi(m)$ con $\psi$ función solo de $m$ | **Falsa** | $k^*=\sigma^2s^*$, y $s^*$ depende de la pareja |
@@ -27,7 +27,7 @@ Registro de lo que la especificación proponía y no resistió. Cada entrada dic
 
 **K4.** Si en A ningún deterioro es pequeño y en B ninguna mejora lo es, cada oráculo se equivoca con probabilidad $e^{-cn}$ y cualquier política ciega, con probabilidad constante. Fuera del rango de las raíces de $h_{m+1}$ el cociente puede ser incluso infinito: hay leyes de la clase con riesgo de oráculo cero. Por eso el resultado central se enuncia en **riesgo absoluto**, no en cociente.
 
-**K5.** Para $f(x)=zx-x^2$ en $[-1,1]$ el máximo se mueve de forma continua, y el peor riesgo sobre $\mathcal M_{2m}$ es $\asymp1/n$, no $n^{-1/2}$ (`e1g_kink.json`). Hace falta que $z\mapsto\sup_x f(x)$ tenga un quiebro.
+**K5.** Para $f(x)=zx-x^2$ en $[-1,1]$ el máximo se mueve de forma continua, y el peor riesgo sobre $\mathcal M_{2m}$ es $\asymp1/n$, no $n^{-1/2}$ (`e1g_kink.json`). Basta con que $z\mapsto\sup_x f(x)$ tenga un quiebro. En familias de un parámetro sin quiebro el riesgo es $o(n^{-1/2})$, y $O(1/n)$ si la derivada es lipschitziana, así que ahí el quiebro es también necesario (Proposición 1.6 de THEORY).
 
 **K6.** Las parejas P, S y K dan el mismo precio con 2, 4 y 6 momentos, en todas las cifras calculadas. El precio solo ve la forma local junto al empate, y los momentos no la fijan.
 

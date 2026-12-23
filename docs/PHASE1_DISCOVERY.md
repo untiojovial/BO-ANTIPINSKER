@@ -26,7 +26,7 @@ En el juego del margen, $\lambda_m(z)=1/\sum_{j\le m}h_j(z)^2$ es el número de 
 <!-- /tabla -->
 
 - **Los momentos solo compran un factor $m^{-1/2}$.** Para que sirvan de algo hacen falta $m\gtrsim n$.
-- Para $2m=2$ y $2m=6$ el supremo no se alcanza (K12), y la malla finita se queda un poco por debajo.
+- Para $2m=2$, 6 y 10 el supremo no se alcanza (K12), y la malla finita se queda un poco por debajo.
 
 ## 2. Optimización bayesiana con arrepentimiento simple
 
